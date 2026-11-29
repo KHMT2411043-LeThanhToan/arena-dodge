@@ -784,5 +784,188 @@
       "icicle",
       "blackhole"
     ]
+  },
+  {
+    "id": "thoikhong",
+    "name": "Vết Nứt Thời Không",
+    "c": [
+      "#0b1030",
+      "#2a1d4f"
+    ],
+    "acc": "#a78bfa",
+    "fl": "#1f2a44",
+    "plat": [
+      [
+        260,
+        370,
+        150
+      ],
+      [
+        640,
+        370,
+        150
+      ]
+    ],
+    "bg": "img/maps/thoikhong.jpg",
+    "gy": 585,
+    "fav": [
+      "orb",
+      "sine",
+      "homing",
+      "phantom",
+      "boomerang",
+      "gravity",
+      "accel",
+      "splitter"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle"
+    ]
+  },
+  {
+    "id": "tinhha",
+    "name": "Rìa Tinh Hà",
+    "c": [
+      "#05030f",
+      "#1a1830"
+    ],
+    "acc": "#a5b4fc",
+    "fl": "#1b1a2e",
+    "plat": [
+      [
+        270,
+        370,
+        150
+      ],
+      [
+        630,
+        370,
+        150
+      ]
+    ],
+    "bg": "img/maps/tinhha.jpg",
+    "gy": 575,
+    "fav": [
+      "gravity",
+      "nova",
+      "blackhole",
+      "phantom",
+      "orb",
+      "sniper",
+      "boomerang",
+      "accel"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle"
+    ]
+  },
+  {
+    "id": "hacthienvuc",
+    "name": "Hắc Thiên Vực",
+    "c": [
+      "#07040d",
+      "#1d1428"
+    ],
+    "acc": "#c4b5fd",
+    "fl": "#1b1626",
+    "plat": [
+      [
+        270,
+        370,
+        150
+      ],
+      [
+        630,
+        370,
+        150
+      ]
+    ],
+    "bg": "img/maps/hacthienvuc.jpg",
+    "gy": 560,
+    "fav": [
+      "meteor",
+      "bolt",
+      "nova",
+      "expanding",
+      "burst",
+      "bomb",
+      "homing",
+      "phantom"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle"
+    ]
+  },
+  {
+    "id": "laudaide",
+    "name": "Lâu Đài Đế Vương",
+    "c": [
+      "#0d0a14",
+      "#2a2038"
+    ],
+    "acc": "#fbbf24",
+    "fl": "#1c1822",
+    "plat": [
+      [
+        140,
+        405,
+        120
+      ],
+      [
+        640,
+        405,
+        120
+      ]
+    ],
+    "bg": "img/maps/laudaide.jpg",
+    "gy": 700,
+    "fav": [
+      "bolt",
+      "nova",
+      "expanding",
+      "homing",
+      "burst",
+      "boomerang",
+      "sniper",
+      "phantom"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle"
+    ]
+  },
+  {
+    "id": "phucma",
+    "name": "Phục Ma Ngự Trù Tử",
+    "c": [
+      "#1a0610",
+      "#3b1020"
+    ],
+    "acc": "#fca5a5",
+    "fl": "#1c1a22",
+    "plat": [],
+    "bg": "img/maps/phucma.jpg",
+    "gy": 655,
+    "fav": [
+      "venom",
+      "orb",
+      "sine",
+      "homing",
+      "phantom",
+      "splitter",
+      "burst"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle"
+    ]
   }
 ]

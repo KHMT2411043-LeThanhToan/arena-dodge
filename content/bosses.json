@@ -180,5 +180,50 @@
     "ai": "vanngathi",
     "img": "img/bosses/vanngathi.png",
     "fw": 128
+  },
+  "phucma": {
+    "n": "Nguyền Vương",
+    "c": "#f97316",
+    "e": "🔥",
+    "pool": [],
+    "ai": "nguyenvuong",
+    "img": "img/bosses/nguyenvuong.png",
+    "fw": 256
+  },
+  "laudaide": {
+    "n": "Thánh Huyết Kỵ Sĩ",
+    "c": "#dc2626",
+    "e": "🩸",
+    "pool": [],
+    "ai": "huyetky",
+    "img": "img/bosses/huyetky.png",
+    "fw": 320
+  },
+  "hacthienvuc": {
+    "n": "Hiểm Họa Ô Nha",
+    "c": "#7c3aed",
+    "e": "🐦‍⬛",
+    "pool": [],
+    "ai": "onha",
+    "img": "img/bosses/onha.png",
+    "fw": 320
+  },
+  "thoikhong": {
+    "n": "Sứ Giả Khe Nứt",
+    "c": "#a78bfa",
+    "e": "⏳",
+    "pool": [],
+    "ai": "sugia",
+    "img": "img/bosses/sugia.png",
+    "fw": 360
+  },
+  "tinhha": {
+    "n": "Hỗn Độn Chi Thạch",
+    "c": "#a855f7",
+    "e": "🌌",
+    "pool": [],
+    "ai": "hondon",
+    "img": "img/bosses/hondon.png",
+    "fw": 288
   }
 }
