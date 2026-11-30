@@ -967,5 +967,125 @@
       "freeze",
       "icicle"
     ]
+  },
+  {
+    "id": "nguyetquang",
+    "name": "Nguyệt Quang Giáo Đường",
+    "c": [
+      "#050b1f",
+      "#0d1b4a"
+    ],
+    "acc": "#60a5fa",
+    "fl": "#0b1633",
+    "plat": [
+      [
+        150,
+        370,
+        140
+      ],
+      [
+        610,
+        370,
+        140
+      ]
+    ],
+    "bg": "img/maps/nguyetquang.jpg",
+    "gy": 570,
+    "fav": [
+      "orb",
+      "sine",
+      "homing",
+      "phantom",
+      "nova",
+      "boomerang",
+      "laser"
+    ],
+    "no": [
+      "boulder",
+      "roller",
+      "mine"
+    ]
+  },
+  {
+    "id": "caythegioi",
+    "name": "Cây Thế Giới",
+    "c": [
+      "#0c2a4a",
+      "#3b2a5a"
+    ],
+    "acc": "#4ade80",
+    "fl": "#3a2a14",
+    "plat": [
+      [
+        130,
+        380,
+        140
+      ],
+      [
+        650,
+        380,
+        140
+      ],
+      [
+        390,
+        300,
+        130
+      ]
+    ],
+    "bg": "img/maps/caythegioi.jpg",
+    "gy": 585,
+    "fav": [
+      "homing",
+      "splitter",
+      "venom",
+      "sine",
+      "orb",
+      "rain",
+      "boomerang"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "blackhole"
+    ]
+  },
+  {
+    "id": "toantri",
+    "name": "Toàn Tri Thư Viện",
+    "c": [
+      "#1a1006",
+      "#3b2a10"
+    ],
+    "acc": "#fbbf24",
+    "fl": "#3a2410",
+    "plat": [
+      [
+        200,
+        375,
+        140
+      ],
+      [
+        560,
+        375,
+        140
+      ]
+    ],
+    "bg": "img/maps/toantri.jpg",
+    "gy": 658,
+    "fav": [
+      "card",
+      "orb",
+      "sine",
+      "homing",
+      "boomerang",
+      "laser",
+      "phantom"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle",
+      "boulder"
+    ]
   }
 ]
