@@ -58,30 +58,30 @@
   {
     "t": "Kháng Băng",
     "ic": "🧊",
-    "d": "Miễn nhiễm Băng và Tuyết trong vòng kế tiếp.",
-    "tier": "bac",
-    "dur": 1
+    "d": "Miễn nhiễm Băng và Tuyết đến hết lượt chơi.",
+    "tier": "vang",
+    "dur": "vinh"
   },
   {
     "t": "Kháng Điện",
     "ic": "🔌",
-    "d": "Miễn nhiễm Đạn điện lan trong vòng kế tiếp.",
+    "d": "Miễn nhiễm Đạn điện lan đến hết lượt chơi.",
     "tier": "bac",
-    "dur": 1
+    "dur": "vinh"
   },
   {
     "t": "Kháng Độc",
     "ic": "☠️",
-    "d": "Miễn nhiễm Đạn độc trong vòng kế tiếp.",
+    "d": "Miễn nhiễm Đạn độc đến hết lượt chơi.",
     "tier": "bac",
-    "dur": 1
+    "dur": "vinh"
   },
   {
     "t": "Kháng Hố Đen",
     "ic": "🕳️",
-    "d": "Miễn nhiễm Hố đen và Bom đẩy lùi trong vòng kế tiếp.",
-    "tier": "bac",
-    "dur": 1
+    "d": "Miễn nhiễm Hố đen và Bom đẩy lùi đến hết lượt chơi.",
+    "tier": "vang",
+    "dur": "vinh"
   },
   {
     "t": "Khổng Lồ Hóa",
@@ -398,8 +398,8 @@
   {
     "t": "Thân Nhiệt Sục Sôi",
     "ic": "🔥",
-    "d": "Giảm 50% thời gian khống chế; miễn nhiễm làm chậm.",
-    "tier": "bac",
+    "d": "Giảm 50% thời gian khống chế (đóng băng, choáng, hoảng loạn); miễn nhiễm làm chậm. Đến hết lượt chơi.",
+    "tier": "vang",
     "dur": "vinh"
   },
   {
@@ -540,6 +540,420 @@
     "ic": "⏩",
     "d": "Kỹ năng chủ động [L]: mất 50% máu, hồi tất cả kỹ năng.",
     "tier": "vang",
+    "dur": "vinh"
+  },
+  {
+    "t": "Nghệ Thuật Bùng Nổ",
+    "ic": "💣",
+    "d": "Đạn của bạn biến thành bom: nổ khi trúng, phá đạn xung quanh và gây thêm sát thương lan (+25% sát thương). Đến hết lượt chơi.",
+    "tier": "kim",
+    "dur": "vinh"
+  },
+  {
+    "t": "Vô Ảnh Bộ",
+    "ic": "👻",
+    "d": "Cứ mỗi 5 bước di chuyển trên mặt đất, tàng hình 1 giây. 3 vòng.",
+    "tier": "vang",
+    "dur": 3
+  },
+  {
+    "t": "Đèn Pin Phóng To",
+    "ic": "🔦",
+    "d": "Đạn của bạn to gấp 2 lần, dễ trúng boss hơn. Đến hết lượt chơi.",
+    "tier": "vang",
+    "dur": "vinh"
+  },
+  {
+    "t": "Huyền Vũ Thủ Hộ",
+    "ic": "🐢",
+    "d": "Kỹ năng chủ động [M]: tạo giáp Huyền Vũ chặn 4 đòn trong 12 giây (hồi chiêu 22s).",
+    "tier": "vang",
+    "dur": "vinh"
+  },
+  {
+    "t": "Giáp Gai",
+    "ic": "🌵",
+    "d": "Kỹ năng chủ động [B]: tạo lớp giáp chặn 3 đòn trong 10 giây và phản sát thương lên boss (hồi chiêu 18s).",
+    "tier": "vang",
+    "dur": "vinh"
+  },
+  {
+    "t": "Bộ Lọc I",
+    "ic": "🔍",
+    "d": "Vòng kế tiếp: loại bỏ ngẫu nhiên 1 loại đạn.",
+    "tier": "bac",
+    "dur": "tuc"
+  },
+  {
+    "t": "Bộ Lọc II",
+    "ic": "🔍",
+    "d": "Vòng kế tiếp: loại bỏ ngẫu nhiên 2 loại đạn.",
+    "tier": "vang",
+    "dur": "tuc"
+  },
+  {
+    "t": "Bộ Lọc III",
+    "ic": "🔍",
+    "d": "Vòng kế tiếp: loại bỏ ngẫu nhiên 3 loại đạn.",
+    "tier": "kim",
+    "dur": "tuc"
+  },
+  {
+    "t": "Bạt Đao Thuật",
+    "ic": "⚔️",
+    "d": "Kỹ năng chủ động [K]: lướt kiểu Mặc Ảnh Đao Khách, bất tử khi lướt, chém nát đạn và gây sát thương cho boss trên đường đi (hồi chiêu 8s).",
+    "tier": "vang",
+    "dur": "vinh"
+  },
+  {
+    "t": "Nghi Thức Trùng Sinh",
+    "ic": "🔥",
+    "d": "Bị động của Pharaoh: khi máu về 0, hồi 150 máu nhưng mất toàn bộ hiệu ứng lõi và kỹ năng đã nhận. Chỉ 1 lần.",
+    "tier": "kim",
+    "dur": "vinh"
+  },
+  {
+    "t": "Bảo Hộ Tinh Thần",
+    "ic": "🧠",
+    "d": "Miễn nhiễm hiệu ứng Câm lặng trong suốt lượt chơi.",
+    "tier": "bac",
+    "dur": "vinh"
+  },
+  {
+    "t": "Đạp Thiên Bộ",
+    "ic": "☁️",
+    "d": "Khi nhảy, đứng và di chuyển trên không như đi trên đất: nhấn nhảy để bay cao thêm, giữ cúi [S] để hạ thấp. 3 vòng.",
+    "tier": "kim",
+    "dur": 3
+  },
+  {
+    "t": "Bồng Lai Kiếm Thuật",
+    "ic": "🗡️",
+    "d": "Đòn đánh trở thành kiếm khí xuyên qua boss (+15% sát thương). Đến hết lượt chơi.",
+    "tier": "kim",
+    "dur": "vinh"
+  },
+  {
+    "t": "Già Ảnh Bộ",
+    "ic": "🌬️",
+    "d": "Di chuyển liên tục sẽ tăng tốc độ (tối đa +30%) và độ cao nhảy (tối đa +30%); dừng lại sẽ trở về bình thường.",
+    "tier": "bac",
+    "dur": "vinh"
+  },
+  {
+    "t": "Ngũ Độc Tán",
+    "ic": "☠️",
+    "d": "Đòn đánh mang độc: boss trúng độc mất máu theo thời gian (4 giây, cộng dồn làm mới). Đến hết lượt chơi.",
+    "tier": "vang",
+    "dur": "vinh"
+  },
+  {
+    "t": "Né Tránh Hoàn Hảo",
+    "ic": "💫",
+    "d": "Mỗi viên đạn né thành công giảm 0,25 giây hồi chiêu của mọi kỹ năng.",
+    "tier": "vang",
+    "dur": "vinh"
+  },
+  {
+    "t": "Bàn Xoay May Mắn",
+    "ic": "🎰",
+    "d": "Kỹ năng chủ động [N]: quay bàn xoay của sòng bạc, nhận ngẫu nhiên khiên may mắn, hồi máu, bất tử, siêu tốc, ngưng đọng... hoặc xui mất 10 máu (hồi chiêu 25s).",
+    "tier": "vang",
+    "dur": "vinh"
+  },
+  {
+    "t": "Thử Thách Sinh Tồn",
+    "ic": "🏕️",
+    "d": "Vòng sau khó hơn (+40% thời gian, đạn nhanh hơn 15%). Qua vòng nhận số xu bằng số máu hiện tại (tối đa 150 xu).",
+    "tier": "vang",
+    "dur": "tuc",
+    "risk": true
+  },
+  {
+    "t": "Shotgun",
+    "ic": "🔫",
+    "d": "Mỗi phát bắn ra 3 viên đạn tỏa quạt, mỗi viên 50% sát thương (đứng gần boss rất mạnh); bắn chậm hơn 30%. Đến hết lượt chơi.",
+    "tier": "vang",
+    "dur": "vinh"
+  },
+  {
+    "t": "Đạn Của Gã Hề",
+    "ic": "🤡",
+    "d": "Đạn của bạn biến thành 1 loại đạn ngẫu nhiên của game (đổi loại mỗi vòng): độc, nổ, xuyên, tự dẫn... Đến hết lượt chơi.",
+    "tier": "vang",
+    "dur": "vinh"
+  },
+  {
+    "t": "Tôi Thăng Cấp Một Mình",
+    "ic": "📈",
+    "d": "Mỗi vòng vượt qua: +5% sát thương (tối đa +60%), +2% tốc độ chạy, +10 máu tối đa và hồi 10 máu. Đến hết lượt chơi.",
+    "tier": "kim",
+    "dur": "vinh"
+  },
+  {
+    "t": "Khai Thiên Kiếm Pháp",
+    "ic": "⚔️",
+    "d": "Kỹ năng chủ động [V]: triệu hồi Khai Thiên Kiếm của Bồng Lai Kiếm Tiên bổ xuống Boss (9% máu Boss, xóa đạn quanh điểm chém). Hồi chiêu 20s.",
+    "tier": "kim",
+    "dur": "vinh"
+  },
+  {
+    "t": "Tự Bạo",
+    "ic": "💥",
+    "d": "Kỹ năng chủ động [Z]: trừ 90% máu hiện tại, nổ tung: phạm vi (px) và sát thương lên Boss = máu đã trừ ×3 (tối đa 520px / 40% máu Boss), phá hủy đạn. Cần ≥ 20 máu. Hồi chiêu 25s.",
+    "tier": "vang",
+    "dur": "vinh",
+    "risk": true
+  },
+  {
+    "t": "Bắt Cá 2 Tay",
+    "ic": "🎣",
+    "d": "4 lượt rút thẻ tiếp theo: được chọn 2 lõi thay vì 1.",
+    "tier": "kim",
+    "dur": 4
+  },
+  {
+    "t": "Reset",
+    "ic": "🔄",
+    "d": "Kỹ năng chủ động [X], dùng 1 lần: chơi lại vòng hiện tại (cùng bản đồ, hồi máu về mức đầu vòng nếu đang thấp hơn).",
+    "tier": "kim",
+    "dur": "vinh"
+  },
+  {
+    "t": "Hấp Huyết Thuật",
+    "ic": "🩸",
+    "d": "Cứ mỗi 5 đòn đánh hồi 1 điểm máu (1 điểm trên thanh HP). Đến hết lượt chơi.",
+    "tier": "bac",
+    "dur": "vinh"
+  },
+  {
+    "t": "Huyết Sát Thuật",
+    "ic": "🗡️",
+    "d": "Mỗi đòn đánh mất 1 điểm máu (không xuống dưới 1) nhưng +200% sát thương (gấp 3). Đến hết lượt chơi.",
+    "tier": "kim",
+    "dur": "vinh",
+    "risk": true
+  },
+  {
+    "t": "Thanh Phong Kiếm",
+    "ic": "🍃",
+    "d": "Nếu có lõi Bồng Lai Kiếm Tiên (Bồng Lai Kiếm Thuật, Đạp Thiên Bộ, Khai Thiên Kiếm Pháp): mỗi đòn đánh +8% tốc đánh (tối đa +80%), reset khi hết vòng. Nếu không: +14% tốc đánh cố định.",
+    "tier": "bac",
+    "dur": "vinh"
+  },
+  {
+    "t": "Titan Huyết Mạch",
+    "ic": "🦣",
+    "d": "Chỉ xuất hiện khi bạn đang có lõi Đèn Pin Phóng To. Mỗi vòng hồi thêm 10% máu tối đa.",
+    "tier": "kim",
+    "dur": "vinh"
+  },
+  {
+    "t": "Trảm Thiên Bạt Kiếm Thuật",
+    "ic": "🌀",
+    "d": "Chỉ xuất hiện khi bạn có kỹ năng Bạt Đao Thuật. Bạt Đao có thể kích hoạt 2 lần liên tiếp (trong 4 giây) rồi mới tính hồi chiêu.",
+    "tier": "kim",
+    "dur": "vinh"
+  },
+  {
+    "t": "Chia 5/5",
+    "ic": "⚖️",
+    "d": "Mất 50% máu hiện tại. Vòng sau: nếu là Boss, máu Boss và sát thương Boss giảm 50%; nếu là vòng thường, giảm 50% số đạn, thời gian và loại đạn.",
+    "tier": "vang",
+    "dur": "tuc",
+    "risk": true
+  },
+  {
+    "t": "Thân Thể Siêu Nhân",
+    "ic": "💪",
+    "d": "Giảm 50% sát thương từ các loại đạn thường, nhưng đạn có thuộc tính (điện, độc, băng, hố đen...) gây thêm 60% sát thương (đạn độc cộng thêm 1 tầng độc).",
+    "tier": "vang",
+    "dur": "vinh"
+  },
+  {
+    "t": "Ăn Xin",
+    "ic": "🪙",
+    "d": "Mỗi vòng mới nhận thêm 10 xu.",
+    "tier": "bac",
+    "dur": "vinh"
+  },
+  {
+    "t": "Thuấn Di",
+    "ic": "🌀",
+    "d": "Kỹ năng chủ động [C]: dịch chuyển ngẫu nhiên tới một vị trí khác (sàn hoặc bục), bất tử 0,4 giây (hồi chiêu 14s).",
+    "tier": "vang",
+    "dur": "vinh"
+  },
+  {
+    "t": "Thôn Phệ",
+    "ic": "🕳️",
+    "d": "Kỹ năng chủ động [T]: hút và nuốt mọi đạn xung quanh (bán kính 280), hồi máu bằng đúng lượng sát thương của chúng (hồi chiêu 18s).",
+    "tier": "kim",
+    "dur": "vinh"
+  },
+  {
+    "t": "Vô Hạ Hạn",
+    "ic": "♾️",
+    "d": "Mỗi lần bị trúng đòn có 15% tỉ lệ không nhận sát thương.",
+    "tier": "kim",
+    "dur": "vinh"
+  },
+  {
+    "t": "Võ Đạo Tông Sư",
+    "ic": "🥋",
+    "d": "Chỉ xuất hiện khi bạn có lõi/kỹ năng liên quan vũ khí (Bồng Lai Kiếm, Xuyên Giáp, Bùng Nổ, Thanh Phong, Bạt Đao, Khai Thiên...). Đòn đánh vũ khí +30% sát thương; Bạt Đao và Khai Thiên Kiếm +40%.",
+    "tier": "kim",
+    "dur": "vinh"
+  },
+  {
+    "t": "Bách Hào Ấn",
+    "ic": "🔖",
+    "d": "Kỹ năng chủ động [1] (không hồi chiêu): mỗi lần dùng tích lũy 10 máu của bạn (tối đa 100). Sang vòng mới nhận lại gấp đôi lượng đã tích và bắt đầu tích lại.",
+    "tier": "vang",
+    "dur": "vinh"
+  },
+  {
+    "t": "Cự Nhân Hóa",
+    "ic": "🗿",
+    "d": "Chỉ xuất hiện khi có Đèn Pin Phóng To và Titan Huyết Mạch. Đạn phóng to hơn và xuyên qua Boss. Mỗi 10% máu bạn đang thiếu +5% sát thương.",
+    "tier": "kim",
+    "dur": "vinh"
+  },
+  {
+    "t": "Kiếm Vực",
+    "ic": "🌌",
+    "d": "Chỉ xuất hiện khi có Bạt Đao Thuật và Võ Đạo Tông Sư. Đường Bạt Đao để lại vệt kiếm 2 giây: đạn chạm vào bị xóa, Boss chạm vào mất máu.",
+    "tier": "kim",
+    "dur": "vinh"
+  },
+  {
+    "t": "Lục Nhãn",
+    "ic": "👁️",
+    "d": "Chỉ xuất hiện khi có Vô Hạ Hạn. Mỗi lần Thuấn Di hoặc né thành công đạn: +3% tỉ lệ né (tối đa +15%), reset khi mất máu.",
+    "tier": "kim",
+    "dur": "vinh"
+  },
+  {
+    "t": "Phú Hộ",
+    "ic": "💰",
+    "d": "Chỉ xuất hiện khi có Ăn Xin. Mỗi 50 xu trong túi tăng 1% sát thương (tối đa +10%).",
+    "tier": "bac",
+    "dur": "vinh"
+  },
+  {
+    "t": "Mắt Ưng",
+    "ic": "🦅",
+    "d": "Đòn đánh trúng Boss liên tiếp 5 lần thì đòn thứ 6 chí mạng +80% sát thương. Bắn trượt thì đếm lại.",
+    "tier": "bac",
+    "dur": "vinh"
+  },
+  {
+    "t": "Cuồng Nộ Tích Lũy",
+    "ic": "😡",
+    "d": "Mỗi giây không bị trúng đòn, sát thương +2% (tối đa +30%). Bị trúng thì reset.",
+    "tier": "vang",
+    "dur": "vinh"
+  },
+  {
+    "t": "Mưa Kiếm Khí",
+    "ic": "🌧️",
+    "d": "Chỉ xuất hiện khi có Bồng Lai Kiếm Thuật. Mỗi 8 đòn đánh, thả một loạt 5 kiếm khí rơi từ trên xuống Boss.",
+    "tier": "kim",
+    "dur": "vinh"
+  },
+  {
+    "t": "Phá Giáp",
+    "ic": "🔨",
+    "d": "Chỉ xuất hiện khi có Xuyên Giáp. Boss đang có khiên thì đòn đánh xuyên giáp gây gấp đôi sát thương.",
+    "tier": "vang",
+    "dur": "vinh"
+  },
+  {
+    "t": "Giáp Thích Nghi",
+    "ic": "🧬",
+    "d": "Bị trúng cùng một loại đạn lần hai trở đi trong vòng thì sát thương giảm 50%.",
+    "tier": "bac",
+    "dur": "vinh"
+  },
+  {
+    "t": "Nhịp Chậm",
+    "ic": "⏳",
+    "d": "Chỉ xuất hiện khi có Ngưng Đọng Thời Gian. Ngưng Đọng kéo dài thêm 1,5 giây, và 3 giây sau đó đạn chậm hơn 20%.",
+    "tier": "kim",
+    "dur": "vinh"
+  },
+  {
+    "t": "Ý Chí Sinh Tồn",
+    "ic": "🛡️",
+    "d": "Máu dưới 30% thì hồi 3 máu mỗi giây trong 5 giây (một lần mỗi vòng).",
+    "tier": "vang",
+    "dur": "vinh"
+  },
+  {
+    "t": "Canh Bạc Sinh Tử",
+    "ic": "🎲",
+    "d": "Đầu mỗi vòng tung xúc xắc: 50% nhận +25% sát thương cả vòng, 50% mất 3 máu.",
+    "tier": "vang",
+    "dur": "vinh",
+    "risk": true
+  },
+  {
+    "t": "Giao Kèo Máu",
+    "ic": "🩸",
+    "d": "Chỉ xuất hiện khi máu dưới 50%. Sát thương +40% khi máu dưới 50%, nhưng không thể hồi máu bằng lõi khác.",
+    "tier": "kim",
+    "dur": "vinh",
+    "risk": true
+  },
+  {
+    "t": "Bản Năng Dã Thú",
+    "ic": "🐺",
+    "d": "Mỗi khi bị trừ máu, bạn chạy nhanh hơn 35% trong 2 giây.",
+    "tier": "vang",
+    "dur": "vinh"
+  },
+  {
+    "t": "Học Giả",
+    "ic": "🎓",
+    "d": "Mỗi câu trả lời đúng +1 giáp. Trả lời sai thì mất 1 giáp.",
+    "tier": "bac",
+    "dur": "vinh"
+  },
+  {
+    "t": "Phao Cứu Sinh",
+    "ic": "🛟",
+    "d": "Cho 1 lần bỏ qua câu hỏi hoặc loại 2 đáp án sai mỗi vòng.",
+    "tier": "bac",
+    "dur": "vinh"
+  },
+  {
+    "t": "Cược Trí Tuệ",
+    "ic": "🎲",
+    "d": "Trước câu hỏi, cược 20% máu. Đúng thì nhận ×3 vàng và hồi lại máu đã cược. Sai thì mất luôn máu cược.",
+    "tier": "kim",
+    "dur": "vinh",
+    "risk": true
+  },
+  {
+    "t": "Vay Nặng Lãi",
+    "ic": "💸",
+    "d": "Nhận ngay 200 vàng. Mỗi vòng trả lại 20% máu (trong 3 vòng).",
+    "tier": "kim",
+    "dur": 3,
+    "risk": true
+  },
+  {
+    "t": "Thợ Săn Xu",
+    "ic": "🏹",
+    "d": "Hạ boss nhận thêm 50% xu. Chỉ xuất hiện khi bạn có lõi Ăn Xin hoặc Phú Hộ.",
+    "tier": "bac",
+    "dur": "vinh"
+  },
+  {
+    "t": "Lãi Kép",
+    "ic": "📈",
+    "d": "Cuối mỗi vòng nhận lãi 10% số vàng đang có (tối đa 100).",
+    "tier": "kim",
     "dur": "vinh"
   }
 ]
