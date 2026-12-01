@@ -1484,7 +1484,7 @@ function useSkill(id){
  if(id==='accel'){G.hp=Math.max(1,Math.floor(G.hp/2));for(const k in P.skCD)P.skCD[k]=0;popText('⏩ Gia tốc: hồi toàn bộ kỹ năng',P.x,P.y-80,'#fde047')}
  if(SKDEF[id].once)P.skills=P.skills.filter(x=>x!==id);
  if(id==='holy'){P.shield=Math.min(3,P.shield+1);popText('✨ Khiên Thánh Quang',P.x,P.y-80,'#fde68a')}
- if(id==='stop'){G.timeStop=3;banner('⏸️ NGƯNG ĐỌNG 3 GIÂY')}
+ if(id==='stop'){if(P.lo_tempo){G.timeStop=4.5;G.tempoPend=true;banner('⏸️ NGƯNG ĐỌNG 4,5 GIÂY')}else{G.timeStop=3;banner('⏸️ NGƯNG ĐỌNG 3 GIÂY')}}
  if(id==='sprint'){P.sprintT=5;popText('⚡ Siêu tốc!',P.x,P.y-80,'#fde047')}
  if(id==='frost'){P.frozen=2;P.inv=2;popText('❄️ Băng sương',P.x,P.y-80,'#67e8f9')}
  if(id==='ghost'){P.ghostT=3;popText('👻 Tàng hình',P.x,P.y-80,'#e2e8f0')}
@@ -1496,7 +1496,7 @@ function useSkill(id){
   for(const[px,py,pwid]of G.map.plat)sp.push({x:px+pwid/2+rnd(-pwid/3,pwid/3),y:py});
   let c=sp.filter(s=>Math.abs(s.x-P.x)>160||Math.abs(s.y-P.y)>80);if(!c.length)c=sp;const s=pick(c);
   burstParts(P.x,P.y-ph()/2,'#a78bfa',18);P.x=s.x;P.y=s.y-1;P.vx=0;P.vy=0;P.gnd=false;P.inv=Math.max(P.inv,.4);
-  burstParts(P.x,P.y-ph()/2,'#c4b5fd',18);beep(900,.12,.06,'sine');popText('🌀 Thuấn Di!',P.x,P.y-80,'#c4b5fd')}
+  burstParts(P.x,P.y-ph()/2,'#c4b5fd',18);beep(900,.12,.06,'sine');popText('🌀 Thuấn Di!',P.x,P.y-80,'#c4b5fd');eyeGain()}
  if(id==='devour'){
   const cx=P.x,cy=P.y-ph()/2;let n=0,heal=0;
   for(const b of G.bullets){if(b.dead||b.type==='heart'||b.noHit||b.type==='laser'||b.type==='spike')continue;
@@ -1555,23 +1555,24 @@ function bet2Track(ok){
 }
 function hurt(dmg){
  if(P.inv>0||G.mode!=='playing'||P.ghostT>0)return;
- if(P.lo_limit&&Math.random()<.15){P.inv=.5;popText('♾️ Vô Hạ Hạn!',P.x,P.y-ph()-12,'#a5f3fc');beep(1000,.08,.05,'sine');return}
+ if(P.lo_limit&&Math.random()<.15+(P.lo_eye?(P.eyeB||0):0)){P.inv=.5;popText('♾️ Vô Hạ Hạn!',P.x,P.y-ph()-12,'#a5f3fc');beep(1000,.08,.05,'sine');return}
  if(P.arm&&P.arm.hp>0){P.arm.hp--;P.inv=.6;popText(P.arm.ref?'🌵 Phản đòn!':'🐢 Giáp chặn',P.x,P.y-ph()-12,P.arm.c);beep(420,.1,.06,'triangle');
   if(P.arm.ref&&G.boss&&!G.boss.dead){if(!G.boss.shield)G.boss.hp-=Math.max(60,G.boss.max*.02);G.boss.hit=.15;burstParts(G.boss.x,G.boss.y,'#fb923c',12)}
   if(P.arm.hp<=0)P.arm=null;return}
  if(P.shield>0){P.shield--;P.inv=P.delay?2:1;popText('🛡️ Chặn',P.x,P.y-ph()-12,'#38bdf8');beep(600,.1);return}
  if(G.luckShield>0){G.luckShield--;P.inv=P.delay?2:1;popText('🍀 Khiên May Mắn',P.x,P.y-ph()-12,'#fbbf24');beep(700,.1);return}
  if(P.lo_super&&G.curB)dmg*=ATTR_B.has(G.curB)?1.6:.5;
+ if(P.lo_adapt&&G.curB){P.adaptSeen=P.adaptSeen||{};if(P.adaptSeen[G.curB]){dmg*=.5;popText('🧬 Thích nghi -50%',P.x,P.y-ph()-44,'#a7f3d0')}else P.adaptSeen[G.curB]=1}
  if(P.cr&&P.lo_crouch)dmg=Math.max(1,Math.round(dmg*.65));
  if(P.fat&&Math.random()<.5){dmg=Math.ceil(dmg/2);popText('🥩 giảm',P.x,P.y-ph()-30,'#a3e635')}
- if(G.easyRound)dmg=Math.max(1,dmg-1);if(G.dmgAdd)dmg=Math.max(1,dmg+G.dmgAdd);if(P.pact)dmg+=2;if(P.lo_bloodarmor)dmg*=1-Math.min(.25,G.hp/1000);if(G.halfBoss)dmg*=.5;G.hp-=dmg*10;if(P.lo_beast){P.beastT=2;popText('🐺 Bản năng dã thú!',P.x,P.y-ph()-44,'#fb923c')}if(P.lo_tough&&!P.toughUsed&&G.jesterRule!=='noeffect'&&G.hp<=(P.hpCap||300)*.3){P.toughUsed=true;G.hp=Math.min(P.hpCap||9999,G.hp+20);P.shield=Math.min(3,(P.shield||0)+1);popText('🛡️ Kiên Cường!',P.x,P.y-ph()-30,'#fbbf24')}
+ if(G.easyRound)dmg=Math.max(1,dmg-1);if(G.dmgAdd)dmg=Math.max(1,dmg+G.dmgAdd);if(P.pact)dmg+=2;if(P.lo_bloodarmor)dmg*=1-Math.min(.25,G.hp/1000);if(G.halfBoss)dmg*=.5;G.hp-=dmg*10;P.eyeB=0;P.calmT=0;if(P.lo_beast){P.beastT=2;popText('🐺 Bản năng dã thú!',P.x,P.y-ph()-44,'#fb923c')}if(P.lo_tough&&!P.toughUsed&&G.jesterRule!=='noeffect'&&G.hp<=(P.hpCap||300)*.3){P.toughUsed=true;G.hp=Math.min(P.hpCap||9999,G.hp+20);P.shield=Math.min(3,(P.shield||0)+1);popText('🛡️ Kiên Cường!',P.x,P.y-ph()-30,'#fbbf24')}
  if(G.boss&&G.boss.d.ai==='cube'&&!G.boss.dead)G.dark=1.1;P.inv=P.delay?2:1;G.flash=.25;G.shake=.3;beep(150,.2,.08,'sawtooth');
  popText('-'+dmg*10,P.x,P.y-ph()-12,'#ef4444');
  if(G.hp<=0)handleZero();
 }
 function damageHP(n){G.hp-=n*10;if(G.hp<=0)handleZero()}
 function handleZero(){
- G.hp=0;
+ G.hp=0;G.zeroF=true;
  if(P.decoy){P.decoy=false;P.decoyUsed=true;G.hp=10;P.inv=1.5;popText('👼 Thế Thân',P.x,P.y-80,'#fde68a');beep(660,.3,.06,'triangle');return}
  if(P.lo_rebirth){
   for(const k of Object.keys(P)){if(k.startsWith('lo_'))delete P[k]}
@@ -1676,9 +1677,10 @@ function updBullets(dt){
    if(b.dead)continue;G.curB=b.type;
    if(BT[b.type].trail){b.tr=(b.tr||[]);b.tr.push([b.x,b.y]);if(b.tr.length>10)b.tr.shift()}
    const up=BT[b.type].up;
-   const dtb=(G.tp&&G.tp.length&&G.map.id==='thoikhong'&&b.type!=='laser'&&b.type!=='spike')?dt*tpK(b):dt;
+   let dtb=(G.tp&&G.tp.length&&G.map.id==='thoikhong'&&b.type!=='laser'&&b.type!=='spike')?dt*tpK(b):dt;
+   if(G.slowT>0)dtb*=.8;
    if(G.timeStop<=0){if(up)up(b,dtb,out);else{b.x+=b.vx*dtb;b.y+=b.vy*dtb}}
-   if(b.x<-60||b.x>W+60||b.y>H+60||b.y<-120){b.dead=true;if(b.type!=='heart'&&!b.noHit){P.dodge++;if(P.lo_perf){for(const k in P.skCD)P.skCD[k]=Math.max(0,P.skCD[k]-.25);P.blastCD=Math.max(0,P.blastCD-.25)}if(P.absorb&&P.dodge>=10){P.dodge=0;gainHP(1);popText('🕸️ +10 HP',P.x,P.y-80,'#a78bfa')}}}
+   if(b.x<-60||b.x>W+60||b.y>H+60||b.y<-120){b.dead=true;if(b.type!=='heart'&&!b.noHit){P.dodge++;eyeGain();if(P.lo_perf){for(const k in P.skCD)P.skCD[k]=Math.max(0,P.skCD[k]-.25);P.blastCD=Math.max(0,P.blastCD-.25)}if(P.absorb&&P.dodge>=10){P.dodge=0;gainHP(1);popText('🕸️ +10 HP',P.x,P.y-80,'#a78bfa')}}}
    if(b.dead)continue;
    if(b.type==='laser'){
      if(Math.abs(P.x-b.x)<pw()/2+7){const top=P.y-ph();const inGap=top>=b.gap&&P.y<=b.gap+130;if(!inGap)hurt(dmgOf(G.round))}
@@ -1701,7 +1703,7 @@ function updPlayer(dt){
  P.beastT=Math.max(0,(P.beastT||0)-dt);if(P.bdWin>0){P.bdWin-=dt;if(P.bdWin<=0){P.bdWin=0;P.skCD.batdao=SKDEF.batdao.cd}}P.sprintT=Math.max(0,(P.sprintT||0)-dt);P.ghostT=Math.max(0,(P.ghostT||0)-dt);
  if(P.regen&&G.mode==='playing'){P.regenT+=dt;if(P.regenT>=3/DIFF.heal){P.regenT=0;gainHP(1)}}
  if(P.frozen>0&&(jumpPressed||dashPressed)){P.frozen=Math.max(0,P.frozen-.3);burstParts(P.x,P.y-ph()/2,'#bae6fd',5)}
- P.para=Math.max(0,(P.para||0)-dt);P.frozen=Math.max(0,P.frozen-dt);P.slow=Math.max(0,P.slow-dt);P.inv=Math.max(0,P.inv-dt);P.root=Math.max(0,(P.root||0)-dt);P.ngT=Math.max(0,(P.ngT||0)-dt);P.mute=Math.max(0,(P.mute||0)-dt);if(P.lo_mind)P.mute=0;if(P.arm){P.arm.t-=dt;if(P.arm.t<=0)P.arm=null}if(jumpPressed&&P.lo_sky)P.airJ=true;if(P.burn>0&&G.mode==='playing'){P.burn-=dt;P.bt=(P.bt||0)+dt;if(P.bt>=1){P.bt=0;G.hp-=(P.burnD||3);burstParts(P.x,P.y-ph()/2,'#fb923c',6);if(G.hp<=0)handleZero()}}else if(!(P.burn>0)){P.burn=0;P.bt=0}
+ P.calmT=(P.calmT||0)+dt;P.para=Math.max(0,(P.para||0)-dt);P.frozen=Math.max(0,P.frozen-dt);P.slow=Math.max(0,P.slow-dt);P.inv=Math.max(0,P.inv-dt);P.root=Math.max(0,(P.root||0)-dt);P.ngT=Math.max(0,(P.ngT||0)-dt);P.mute=Math.max(0,(P.mute||0)-dt);if(P.lo_mind)P.mute=0;if(P.arm){P.arm.t-=dt;if(P.arm.t<=0)P.arm=null}if(jumpPressed&&P.lo_sky)P.airJ=true;if(P.burn>0&&G.mode==='playing'){P.burn-=dt;P.bt=(P.bt||0)+dt;if(P.bt>=1){P.bt=0;G.hp-=(P.burnD||3);burstParts(P.x,P.y-ph()/2,'#fb923c',6);if(G.hp<=0)handleZero()}}else if(!(P.burn>0)){P.burn=0;P.bt=0}
  if(P.lo_dash&&P.dash>0&&P.dash-dt<=0){P.sprintT=Math.max(P.sprintT||0,1.5);P.postDash=true}
  P.dashCD=Math.max(0,P.dashCD-dt*(P.tpGold?2:1));P.dash=Math.max(0,P.dash-dt);
  if(P.lo_warm){P.frozen=Math.max(0,(P.frozen||0)-dt*.5);P.para=Math.max(0,(P.para||0)-dt*.5);P.slow=0}
@@ -1713,7 +1715,7 @@ function updPlayer(dt){
  const sp=260*P.speedM*(P.speedRound||1)*(P.sprintT>0?1.2:1)*(P.beastT>0?1.35:1)*(P.slow>0?.55:1)*(P.psT>0?1.2:1)*((P.frost||0)>=2?.75:(P.frost||0)>=1?.88:1)*(P.cr?.5:1)*(P.lowBoost?1.25:1)*(1+(P.lo_mom?.3*(P.mom||0):0));
  if(!frozen&&!(P.root>0)){if(ax)P.face=ax;P.vx=ax*sp}else P.vx=0;
  if(P.dash>0)P.vx=P.face*900*(P.tpDashSlow>0?.6:1);
- if(P.bdT>0){P.bdT-=dt;P.vx=P.face*1500;bdSlash()}
+ if(P.bdT>0){P.bdT-=dt;P.vx=P.face*1500;bdSlash();if(P.lo_domain){G.bdTrail=G.bdTrail||[];G.bdTrail.push({x:P.x,y:P.y-ph()/2,t:2})}}
   if(G.map.id==='ice'&&P.dash<=0&&!frozen){P.iv=P.iv||0;P.iv+=(P.vx-P.iv)*Math.min(1,(P.gnd?(ax?7:1.8):4)*dt);P.vx=P.iv}else P.iv=P.vx;
  if(dashPressed&&P.hasDash&&P.dashCD<=0&&!frozen&&!(P.root>0)){P.dash=.3;foolSkill('dash');P.dashCD=3*(P.lo_dash?.75:1);P.inv=Math.max(P.inv,.3);if(P.charge)P.shield=Math.min(1,P.shield+1)}
  if(jumpPressed&&!frozen&&!P.wings&&G.jesterRule!=='nojump'){
@@ -1756,7 +1758,10 @@ function updPlayer(dt){
 }
 
 function step(dt){
- G.timeStop=Math.max(0,(G.timeStop||0)-dt);
+ G.zeroF=false;const hp0=G.hp;step0(dt);if(P.lo_deal&&G.mode==='playing'&&!G.zeroF&&G.hp>hp0)G.hp=hp0;
+}
+function step0(dt){
+ {const was=G.timeStop>0;G.timeStop=Math.max(0,(G.timeStop||0)-dt);if(was&&G.timeStop<=0&&G.tempoPend){G.tempoPend=false;G.slowT=3;popText('⏳ Nhịp Chậm: đạn chậm 20%',P.x,P.y-90,'#93c5fd')}G.slowT=Math.max(0,(G.slowT||0)-dt)}
  G.t+=dt;G.timeLeft-=dt;
  if(G.timeLeft<=0&&G.boss&&G.boss.fight&&!G.boss.dead){G.timeLeft=0;if(!G.boss.enr){G.boss.enr=true;banner('🔥 BOSS NỔI GIẬN!')}}else if(G.timeLeft<=0){G.timeLeft=0;if(G.boss&&!G.boss.dead)bossWin();if(G.jack&&G.jack.left>0){G.jack.left--;if(G.jack.left===0){const w=G.jack.pool*2;SHOP.coins+=w;saveShop();updateCoinUI();banner('🎰 Nổ hũ: +'+w+' xu');G.jack=null}}if(G.betPrev!==undefined){const back=G.betPrev;G.betPrev=undefined;gainHP(back);banner('🎲 Đánh cược thắng: hoàn trả máu')}if(G.challengeRound){G.challengeRound=false;gainHP(10);banner('🏆 Thử thách thành công: +10 HP')}roundWinHook();return openBonus()}
  if(G.round>=5){G.stormCD-=dt;if(G.stormCD<=0){G.storm=4;G.stormCD=rnd(12,18);banner('⚠️ BÃO ĐẠN!')}}
@@ -2789,7 +2794,7 @@ function startRun(){
  G.jesterSaved=null;G.jesterRule=null;G.sgLost=null;G.sgWrap=false;G.sgCr=[];
  /* Xóa mọi hiệu ứng lõi (lo_*) của lượt cũ để không kéo sang lượt mới */
  for(const k of Object.keys(P)){if(k.startsWith('lo_'))delete P[k]}
- P.immP={};delete P.clownT;delete P.windN;G.surviveRound=false;G.ktS=null;G.fxR=[];G.lastPend=null;G.pickN=1;
+ P.immP={};delete P.clownT;delete P.windN;G.surviveRound=false;G.ktS=null;G.fxR=[];G.bdTrail=[];G.lastPend=null;G.pickN=1;
  delete P.arm;delete P.sky;delete P.airJ;delete P.mom;delete P.bdT;delete P.stepA;delete P.toughUsed;delete P.regenOn;delete P.postDash;delete P.wasCr;delete P.lowBoost;delete P.lastAir;delete P.wasG;
  Object.assign(P,{quick:false,wings:false,inf:false,lamp:false,delay:false,exp:{},tiny:false,smart:false,invest:false,sixth:false,skCD:{},pact:false,regen:false,regenT:0,hpCap:0,sprintT:0,ghostT:0,x:450,y:FLOOR,vx:0,vy:0,face:1,cr:false,gnd:true,jumps:1,maxJ:1,dash:0,dashCD:0,hasDash:false,skills:[],blastCD:0,inv:1,frozen:0,slow:0,poison:[],pt:0,scale:1,shrinks:0,speedM:1,speedRound:1,jumpM:1,shield:0,dot:false,walk:0,fat:false,charge:false,chargeT:0,decoy:false,decoyUsed:false,absorb:false,dodge:0});
  Object.assign(G,{luckShield:0,jack:null,contrast:false,easyRound:false,upgradeDraw:false,bet2:null,dmgAdd:0,speedAdj:1,sizeAdj:1,betPrev:undefined,calmRound:false,nextB:null,nextType:null,timeStop:0,challengeRound:false,hp:30,round:1,bulletM:1,bulletSlowR:1,healPerQ:1,imm:{},corrects:0,storm:0,stormCD:0,parts:[],texts:[],bullets:[],banner:null,bannerT:0,mode:'playing',map:MAPS[0],envPool:null,breed:false,heartT:1.5,pend:{immune:{},slow:1,speed:1,env:null,breed:false}});
@@ -2800,9 +2805,11 @@ function startRun(){
 function setupRound(){
  const pd=G.pend;
  if(P.bhStore>0){const n=P.bhStore*2;G.hp=P.hpCap?Math.min(P.hpCap,G.hp+n):G.hp+n;popText('🔖 Bách Hào Ấn hoàn '+n+' máu',P.x,P.y-110,'#fbbf24');P.bhStore=0}
- if(P.lo_beg&&!G.rsDo){coinGain(10);popText('🪙 +10 xu',P.x,P.y-125,'#fde047')}
+ P.buoyUsed=false;if(P.lo_beg&&!G.rsDo){coinGain(10);popText('🪙 +10 xu',P.x,P.y-125,'#fde047')}
  if(!G.rsDo)G.lastPend=JSON.parse(JSON.stringify(pd));
- P.windN=0;G.fxR=[];G.ktS=null;if(P.lo_clown)clownRoll();
+ P.windN=0;P.adaptSeen={};P.willUsed=false;P.willT=0;G.gambleM=1;G.slowT=0;G.tempoPend=false;G.bdTrail=[];
+ if(P.lo_gamble&&!G.rsDo){if(Math.random()<.5){G.gambleM=1.25;popText('🎲 Canh Bạc: +25% sát thương!',P.x,P.y-110,'#fde047')}else{G.hp=Math.max(1,G.hp-3);popText('🎲 Canh Bạc: -3 máu',P.x,P.y-110,'#ef4444')}}
+G.fxR=[];G.ktS=null;if(P.lo_clown)clownRoll();
  for(const k in P.exp){if(G.round>P.exp[k]){P[k]=false;delete P.exp[k]}}
  G.timeLeft=Math.min(45,20+(G.round-1)*3);G.spawnT=.6;G.heartT=1.5;G.bullets=[];
  G.imm=Object.assign({},pd.immune,P.immP||{});G.filtN=pd.filt||0;G.filtSet=null;G.bulletSlowR=pd.slow;P.speedRound=pd.speed;G.breed=pd.breed;
@@ -2858,6 +2865,20 @@ function renderQ(){
  });
  $('qexp').textContent='';$('qa').innerHTML='';
  if(Q.kind==='bonus')addBtn($('qa'),'Bỏ qua',showBuffs,'o');
+ Q.wager=0;
+ if(P.lo_buoy&&!P.buoyUsed&&Q.kind!=='pop'){
+   const bb=document.createElement('button');bb.className='btn o';bb.textContent='🛟 Loại 2 đáp án sai';
+   bb.onclick=()=>{P.buoyUsed=true;let n=0;[...box.children].forEach((o,j)=>{if(j!==Q.ca&&n<2){n++;o.disabled=true;o.style.opacity='.25'}});bb.remove();sk.remove()};
+   const sk=document.createElement('button');sk.className='btn o';sk.textContent='🛟 Bỏ qua câu này';
+   sk.onclick=()=>{P.buoyUsed=true;Qstate.used.push(q);nextQ()};
+   $('qa').append(bb,sk);
+ }
+ if(P.lo_wager&&Q.kind!=='pop'&&Q.kind!=='popdone'&&Q.kind!=='revive'){
+   const bet=Math.max(1,Math.round(G.hp*.2)),wb=document.createElement('button');wb.className='btn r';wb.textContent='🎲 Cược '+bet+' máu (×3 xu, hoàn máu nếu đúng)';
+   if(G.hp-bet<1)wb.disabled=true;
+   wb.onclick=()=>{if(G.hp-bet<1)return;G.hp-=bet;Q.wager=bet;wb.remove()};
+   $('qa').appendChild(wb);
+ }
  $('m-quiz').classList.remove('hide');
 }
 
@@ -2867,7 +2888,9 @@ function addBtn(parent,label,fn,cls){
 
 function answer(i){
  const q=Q.cur,ok=i===Q.ca;const qleft=Q.qt||0;Q.qt=0;bet2Track(ok);
- if(ok){coinGain(P.invest?2:1);if(P.pact)gainHP(1);if(P.smart)gainHP(3);if(P.quick&&Q.kind!=='pop')gainHP(Math.max(1,Math.ceil(qleft)))}
+ {const wg=Q.wager;Q.wager=0;if(wg){if(ok){G.hp=Math.min(P.hpCap||300,G.hp+wg);popText('🎲 Thắng cược! ×3 xu',P.x,P.y-110,'#fde047')}else popText('🎲 Thua cược: -'+wg+' máu',P.x,P.y-110,'#ef4444')}Q.wm=wg?3:1}
+ if(P.lo_scholar){if(ok){P.shield=Math.min(3,(P.shield||0)+1);popText('🎓 +1 giáp',P.x,P.y-95,'#38bdf8')}else if(P.shield>0){P.shield--;popText('🎓 -1 giáp',P.x,P.y-95,'#ef4444')}}
+ if(ok){coinGain((P.invest?2:1)*(Q.wm||1));if(P.pact)gainHP(1);if(P.smart)gainHP(3);if(P.quick&&Q.kind!=='pop')gainHP(Math.max(1,Math.ceil(qleft)))}
  [...$('qo').children].forEach((b,j)=>{
    b.disabled=true;
    if(j===Q.ca)b.classList.add('ok');else if(j===i&&!ok)b.classList.add('bad');
@@ -3040,8 +3063,15 @@ function clownRoll(){const l=CLOWN_TYPES.filter(x=>BT[x]&&x!==P.clownT);P.clownT
 function hasBL(){return !!(P.lo_sword||P.lo_sky||P.skills.includes('khaithien'))}
 function shotCD(){let c=.35;if(P.lo_shotgun)c*=1.3;if(P.lo_wind){if(hasBL()){P.windN=Math.min(10,(P.windN||0)+1);c/=1+.08*P.windN}else c*=.88}return c}
 function shotExtra(sh){
+ if(P.lo_rain){P.rainN=(P.rainN||0)+1;if(P.rainN>=8){P.rainN=0;rainSwords(sh.dmg)}}
+ if(G.gambleM>1)sh.dmg=Math.round(sh.dmg*G.gambleM);
+ if(P.lo_deal&&G.hp<(P.hpCap||300)*.5)sh.dmg=Math.round(sh.dmg*1.4);
+ if(P.lo_giant){sh.pc=1;sh.sz=Math.max(sh.sz||1,2.5);const mx=P.hpCap||300,miss=Math.max(0,1-G.hp/mx);sh.dmg=Math.round(sh.dmg*(1+.05*Math.floor(miss*10+1e-6)))}
+ if(P.lo_rich)sh.dmg=Math.round(sh.dmg*(1+Math.min(.1,Math.floor((SHOP.coins||0)/50)*.01)));
+ if(P.lo_fury)sh.dmg=Math.round(sh.dmg*(1+Math.min(.3,.02*Math.floor(P.calmT||0))));
+ if(P.lo_eagle&&(P.eagleN||0)>=5){P.eagleN=0;sh.eg=1;sh.dmg=Math.round(sh.dmg*1.8);popText('🦅 Chí mạng!',P.x,P.y-ph()-30,'#fbbf24')}
  if(P.lo_blood&&G.hp>1){G.hp-=1;sh.dmg=Math.round(sh.dmg*3);popText('-1',P.x,P.y-ph()-10,'#ef4444')}
- if(P.lo_drain){P.drainN=(P.drainN||0)+1;if(P.drainN>=5){P.drainN=0;if(G.jesterRule!=='noheal'){G.hp=P.hpCap?Math.min(P.hpCap,G.hp+1):G.hp+1}popText('🩸 +1',P.x,P.y-ph()-10,'#f472b6')}}
+ if(P.lo_drain){P.drainN=(P.drainN||0)+1;if(P.drainN>=5){P.drainN=0;if(G.jesterRule!=='noheal'&&!P.lo_deal){G.hp=P.hpCap?Math.min(P.hpCap,G.hp+1):G.hp+1}popText('🩸 +1',P.x,P.y-ph()-10,'#f472b6')}}
  if(P.lo_solo)sh.dmg=Math.round(sh.dmg*(1+.05*Math.min(12,P.lo_solo)));
  if(P.lo_clown&&P.clownT&&G.jesterRule!=='noeffect'){const g=CLOWN_GRP[P.clownT];sh.jk=P.clownT;
   if(g==='poi')sh.poi=1;else if(g==='bomb'){if(!sh.bomb){sh.bomb=1;sh.dmg=Math.round(sh.dmg*1.15)}}else if(g==='pc')sh.pc=1;else if(g==='hm')sh.hm=1;else sh.dmg=Math.round(sh.dmg*1.2)}
@@ -3053,6 +3083,8 @@ function shotGun(sh){
 }
 function jkShotDraw(s){const c=(BT[s.jk]||{}).c||'#fde047',r=6*(s.sz||1);ctx.fillStyle=c;ctx.shadowColor=c;ctx.shadowBlur=14;ctx.beginPath();ctx.arc(s.x,s.y,r,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.globalAlpha=.7;ctx.beginPath();ctx.arc(s.x,s.y,r*.45,0,7);ctx.fill()}
 function roundWinHook(){
+ if(P.lo_loan>0){P.lo_loan--;const c=Math.max(1,Math.round(G.hp*.2));G.hp=Math.max(1,G.hp-c);popText('💸 Trả nợ -'+c+' máu',P.x,P.y-100,'#ef4444')}
+ if(P.lo_interest){const g=Math.min(100,Math.floor((SHOP.coins||0)*.1));if(g>0){addCoin(g);popText('📈 Lãi +'+g+' xu',P.x,P.y-115,'#fde047')}}
  if(G.surviveRound){G.surviveRound=false;const g=Math.min(150,Math.max(0,Math.ceil(G.hp)));addCoin(g);popText('🏕️ Sinh tồn: +'+g+' xu',P.x,P.y-100,'#fde047');G.boxNote='🏕️ Thử Thách Sinh Tồn: +'+g+' xu'}
  if(P.lo_solo!==undefined){P.lo_solo++;if(P.lo_solo<=10)P.speedM*=1.02;if(P.hpCap)P.hpCap+=10;gainHP(1);popText('📈 Thăng cấp! Lv.'+P.lo_solo,P.x,P.y-120,'#a7f3d0')}
 }
@@ -3060,7 +3092,29 @@ function useKhaiThien(){
  const b=G.boss;if(!b||b.dead)return;
  G.ktS={t:1,x:b.x,dmg:Math.max(70,Math.round(b.max*.09))};banner('⚔️ KHAI THIÊN KIẾM PHÁP!');G.bannerT=1.2;beep(300,.4,.08,'sine');
 }
+/* ===== LÕI ĐỢT 7 ===== */
+function eyeGain(){if(P.lo_eye)P.eyeB=Math.min(.15,(P.eyeB||0)+.03)}
+function domainTick(dt){
+ const T=G.bdTrail;if(!T||!T.length)return;
+ for(const p of T)p.t-=dt;
+ for(const q of G.bullets){if(q.dead||q.type==='heart'||q.noHit&&!q.hp)continue;for(const p of T){if(Math.hypot(q.x-p.x,q.y-p.y)<34+(q.r||8)){if(q.hp){q.hp-=1;if(q.hp<=0)q.dead=true}else q.dead=true;break}}}
+ const b=G.boss;G.bdTrailCD=Math.max(0,(G.bdTrailCD||0)-dt);
+ if(b&&!b.dead&&G.bdTrailCD<=0&&T.some(p=>Math.hypot(b.x-p.x,b.y-p.y)<(b.hr||50)+30)){G.bdTrailCD=.3;let d=Math.max(30,b.max*.012)*(P.lo_master?1.4:1);if(b.shield)d*=.3;b.hp-=d;b.hit=.12;burstParts(b.x,b.y,'#7dd3fc',6)}
+ G.bdTrail=T.filter(p=>p.t>0);
+}
+function rainSwords(base){
+ const b=G.boss;if(!b||b.dead)return;
+ for(let i=0;i<5;i++){const x=clamp(b.x+(i-2)*70,40,W-40),a=Math.atan2(b.y+rnd(-10,10)-(-20),b.x-x);
+  G.shots.push({x,y:-20-i*14,vx:Math.cos(a)*620,vy:Math.sin(a)*620,dmg:Math.max(1,Math.round(base*.7)),sw:1})}
+ popText('🗡️ Mưa Kiếm Khí!',P.x,P.y-ph()-44,'#7dd3fc');
+}
+function willTick(dt){
+ if(!P.lo_will||G.mode!=='playing')return;
+ if(!P.willUsed&&P.willT<=0&&G.hp<(P.hpCap||300)*.3){P.willUsed=true;P.willT=5;popText('🛡️ Ý Chí Sinh Tồn!',P.x,P.y-100,'#fbbf24')}
+ if(P.willT>0){P.willT-=dt;if(G.jesterRule!=='noheal'&&!P.lo_deal){const add=3*dt;G.hp=P.hpCap?Math.min(P.hpCap,G.hp+add):G.hp+add}}
+}
 function ktTick(dt){
+ domainTick(dt);willTick(dt);
  if(G.fxR){for(const f of G.fxR)f.t+=dt;G.fxR=G.fxR.filter(f=>f.t<.6)}
  const k=G.ktS;if(!k)return;
  const b=G.boss;k.t-=dt;if(b&&!b.dead)k.x+=(b.x-k.x)*Math.min(1,6*dt);
@@ -3087,6 +3141,7 @@ function doReset(){
  popText('🔄 Chơi lại vòng '+G.round,P.x,P.y-100,'#67e8f9');
 }
 function ktFxDraw(){
+ if(G.bdTrail&&G.bdTrail.length){ctx.save();for(const p of G.bdTrail){const a=Math.min(1,p.t/.5);ctx.globalAlpha=a*.8;ctx.fillStyle='#e0f2fe';ctx.shadowColor='#7dd3fc';ctx.shadowBlur=14;ctx.beginPath();ctx.ellipse(p.x,p.y,14,30,0,0,7);ctx.fill()}ctx.restore()}
  const k=G.ktS;
  if(k){const b=G.boss,by=b?b.y:200,u=1-Math.max(0,k.t),y=-260+(by+260)*u*u;
   ctx.save();ctx.globalAlpha=.25+.4*u;ctx.fillStyle='#bae6fd';ctx.fillRect(k.x-46,0,92,H);ctx.globalAlpha=1;
@@ -3108,7 +3163,26 @@ BUFFS.push(
  {ic:'♾️',t:'Vô Hạ Hạn',d:'Mỗi lần bị trúng đòn có 15% tỉ lệ không nhận sát thương.',ok:()=>!P.lo_limit,apply:()=>{P.lo_limit=true;popText('♾️ Vô Hạ Hạn!',P.x,P.y-80,'#a5f3fc')}},
  {ic:'🥋',t:'Võ Đạo Tông Sư',d:'Chỉ xuất hiện khi bạn có lõi/kỹ năng liên quan vũ khí (Bồng Lai Kiếm, Xuyên Giáp, Bùng Nổ, Thanh Phong, Bạt Đao, Khai Thiên...). Đòn đánh vũ khí +30% sát thương; Bạt Đao và Khai Thiên Kiếm +40%.',ok:()=>!P.lo_master&&weaponish(),apply:()=>{P.lo_master=true;popText('🥋 Võ Đạo Tông Sư!',P.x,P.y-80,'#fbbf24')}},
  {ic:'🔖',t:'Bách Hào Ấn',d:'Kỹ năng chủ động [1] (không hồi chiêu): mỗi lần dùng tích lũy 10 máu của bạn (tối đa 100). Sang vòng mới nhận lại gấp đôi lượng đã tích và bắt đầu tích lại.',ok:()=>!P.skills.includes('bachao'),skill:'bachao'},
- {ic:'🐺',t:'Bản Năng Dã Thú',d:'Mỗi khi bị trừ máu, bạn chạy nhanh hơn 35% trong 2 giây.',ok:()=>!P.lo_beast,apply:()=>{P.lo_beast=true;popText('🐺 Bản năng dã thú!',P.x,P.y-80,'#fb923c')}}
+ {ic:'🗿',t:'Cự Nhân Hóa',d:'Chỉ xuất hiện khi có Đèn Pin Phóng To và Titan Huyết Mạch. Đạn phóng to hơn và xuyên qua Boss. Mỗi 10% máu bạn đang thiếu +5% sát thương.',ok:()=>!!P.lo_big&&!!P.lo_titan&&!P.lo_giant,apply:()=>{P.lo_giant=true;popText('🗿 Cự Nhân Hóa!',P.x,P.y-80,'#fbbf24')}},
+ {ic:'🌌',t:'Kiếm Vực',d:'Chỉ xuất hiện khi có Bạt Đao Thuật và Võ Đạo Tông Sư. Đường Bạt Đao để lại vệt kiếm 2 giây: đạn chạm vào bị xóa, Boss chạm vào mất máu.',ok:()=>P.skills.includes('batdao')&&!!P.lo_master&&!P.lo_domain,apply:()=>{P.lo_domain=true;popText('🌌 Kiếm Vực!',P.x,P.y-80,'#7dd3fc')}},
+ {ic:'👁️',t:'Lục Nhãn',d:'Chỉ xuất hiện khi có Vô Hạ Hạn. Mỗi lần Thuấn Di hoặc né thành công đạn: +3% tỉ lệ né (tối đa +15%), reset khi mất máu.',ok:()=>!!P.lo_limit&&!P.lo_eye,apply:()=>{P.lo_eye=true;P.eyeB=0;popText('👁️ Lục Nhãn!',P.x,P.y-80,'#a5f3fc')}},
+ {ic:'💰',t:'Phú Hộ',d:'Chỉ xuất hiện khi có Ăn Xin. Mỗi 50 xu trong túi tăng 1% sát thương (tối đa +10%).',ok:()=>!!P.lo_beg&&!P.lo_rich,apply:()=>{P.lo_rich=true;popText('💰 Phú Hộ!',P.x,P.y-80,'#fde047')}},
+ {ic:'🦅',t:'Mắt Ưng',d:'Đòn đánh trúng Boss liên tiếp 5 lần thì đòn thứ 6 chí mạng +80% sát thương. Bắn trượt thì đếm lại.',ok:()=>!P.lo_eagle,apply:()=>{P.lo_eagle=true;P.eagleN=0;popText('🦅 Mắt Ưng!',P.x,P.y-80,'#fbbf24')}},
+ {ic:'😡',t:'Cuồng Nộ Tích Lũy',d:'Mỗi giây không bị trúng đòn, sát thương +2% (tối đa +30%). Bị trúng thì reset.',ok:()=>!P.lo_fury,apply:()=>{P.lo_fury=true;P.calmT=0;popText('😡 Cuồng Nộ Tích Lũy!',P.x,P.y-80,'#ef4444')}},
+ {ic:'🌧️',t:'Mưa Kiếm Khí',d:'Chỉ xuất hiện khi có Bồng Lai Kiếm Thuật. Mỗi 8 đòn đánh, thả một loạt 5 kiếm khí rơi từ trên xuống Boss.',ok:()=>!!P.lo_sword&&!P.lo_rain,apply:()=>{P.lo_rain=true;P.rainN=0;popText('🌧️ Mưa Kiếm Khí!',P.x,P.y-80,'#7dd3fc')}},
+ {ic:'🔨',t:'Phá Giáp',d:'Chỉ xuất hiện khi có Xuyên Giáp. Boss đang có khiên thì đòn đánh xuyên giáp gây gấp đôi sát thương.',ok:()=>!!P.lo_pierce&&!P.lo_breaker,apply:()=>{P.lo_breaker=true;popText('🔨 Phá Giáp!',P.x,P.y-80,'#fbbf24')}},
+ {ic:'🧬',t:'Giáp Thích Nghi',d:'Bị trúng cùng một loại đạn lần hai trở đi trong vòng thì sát thương giảm 50%.',ok:()=>!P.lo_adapt,apply:()=>{P.lo_adapt=true;P.adaptSeen={};popText('🧬 Giáp Thích Nghi!',P.x,P.y-80,'#a7f3d0')}},
+ {ic:'⏳',t:'Nhịp Chậm',d:'Chỉ xuất hiện khi có Ngưng Đọng Thời Gian. Ngưng Đọng kéo dài thêm 1,5 giây, và 3 giây sau đó đạn chậm hơn 20%.',ok:()=>P.skills.includes('stop')&&!P.lo_tempo,apply:()=>{P.lo_tempo=true;popText('⏳ Nhịp Chậm!',P.x,P.y-80,'#93c5fd')}},
+ {ic:'🛡️',t:'Ý Chí Sinh Tồn',d:'Máu dưới 30% thì hồi 3 máu mỗi giây trong 5 giây (một lần mỗi vòng).',ok:()=>!P.lo_will,apply:()=>{P.lo_will=true;popText('🛡️ Ý Chí Sinh Tồn!',P.x,P.y-80,'#fbbf24')}},
+ {ic:'🎲',t:'Canh Bạc Sinh Tử',d:'Đầu mỗi vòng tung xúc xắc: 50% nhận +25% sát thương cả vòng, 50% mất 3 máu.',risk:true,ok:()=>!P.lo_gamble,apply:()=>{P.lo_gamble=true;popText('🎲 Canh Bạc Sinh Tử!',P.x,P.y-80,'#fde047')}},
+ {ic:'🩸',t:'Giao Kèo Máu',d:'Chỉ xuất hiện khi máu dưới 50%. Sát thương +40% khi máu dưới 50%, nhưng không thể hồi máu bằng lõi khác.',risk:true,ok:()=>!P.lo_deal&&G.hp<(P.hpCap||300)*.5,apply:()=>{P.lo_deal=true;popText('🩸 Giao Kèo Máu!',P.x,P.y-80,'#ef4444')}},
+ {ic:'🐺',t:'Bản Năng Dã Thú',d:'Mỗi khi bị trừ máu, bạn chạy nhanh hơn 35% trong 2 giây.',ok:()=>!P.lo_beast,apply:()=>{P.lo_beast=true;popText('🐺 Bản năng dã thú!',P.x,P.y-80,'#fb923c')}},
+ {ic:'🎓',t:'Học Giả',d:'Mỗi câu trả lời đúng +1 giáp. Trả lời sai thì mất 1 giáp.',ok:()=>!P.lo_scholar,apply:()=>{P.lo_scholar=true;popText('🎓 Học Giả!',P.x,P.y-80,'#38bdf8')}},
+ {ic:'🛟',t:'Phao Cứu Sinh',d:'Cho 1 lần bỏ qua câu hỏi hoặc loại 2 đáp án sai mỗi vòng.',ok:()=>!P.lo_buoy,apply:()=>{P.lo_buoy=true;P.buoyUsed=false;popText('🛟 Phao Cứu Sinh!',P.x,P.y-80,'#38bdf8')}},
+ {ic:'🎲',t:'Cược Trí Tuệ',d:'Trước câu hỏi, cược 20% máu. Đúng thì nhận ×3 vàng và hồi lại máu đã cược. Sai thì mất luôn máu cược.',risk:true,ok:()=>!P.lo_wager,apply:()=>{P.lo_wager=true;popText('🎲 Cược Trí Tuệ!',P.x,P.y-80,'#fbbf24')}},
+ {ic:'💸',t:'Vay Nặng Lãi',d:'Nhận ngay 200 vàng. Mỗi vòng trả lại 20% máu (trong 3 vòng).',risk:true,ok:()=>!P.lo_loan,apply:()=>{P.lo_loan=3;addCoin(200);popText('💸 +200 xu — nợ 3 vòng',P.x,P.y-80,'#fde047')}},
+ {ic:'🏹',t:'Thợ Săn Xu',d:'Hạ boss nhận thêm 50% xu. Chỉ xuất hiện khi bạn có lõi Ăn Xin hoặc Phú Hộ.',ok:()=>!P.lo_hunter&&!!(P.lo_beg||P.lo_rich),apply:()=>{P.lo_hunter=true;popText('🏹 Thợ Săn Xu!',P.x,P.y-80,'#fde047')}},
+ {ic:'📈',t:'Lãi Kép',d:'Cuối mỗi vòng nhận lãi 10% số vàng đang có (tối đa 100).',ok:()=>!P.lo_interest,apply:()=>{P.lo_interest=true;popText('📈 Lãi Kép!',P.x,P.y-80,'#fde047')}}
 );
 
 /* ============ BẬC & THỜI HẠN CỦA LÕI ============ */
@@ -3130,7 +3204,7 @@ Object.assign(TIERS,{'Nghệ Thuật Bùng Nổ':['kim','vinh'],'Đèn Pin Phón
  'Kháng Băng':['vang','vinh'],'Kháng Điện':['bac','vinh'],'Kháng Độc':['bac','vinh'],'Kháng Hố Đen':['vang','vinh'],'Thân Nhiệt Sục Sôi':['vang','vinh'],'Trọng Tâm Vững Chắc':['bac','vinh'],
  'Thử Thách Sinh Tồn':['vang','tuc'],'Shotgun':['vang','vinh'],'Đạn Của Gã Hề':['vang','vinh'],'Tôi Thăng Cấp Một Mình':['kim','vinh'],'Khai Thiên Kiếm Pháp':['kim','vinh'],'Tự Bạo':['vang','vinh'],'Bắt Cá 2 Tay':['kim',4],'Reset':['kim','vinh'],'Thanh Phong Kiếm':['bac','vinh'],'Hấp Huyết Thuật':['bac','vinh'],'Huyết Sát Thuật':['kim','vinh']});
 Object.assign(TIERS,{'Thân Thể Siêu Nhân':['vang','vinh'],'Ăn Xin':['bac','vinh'],'Thuấn Di':['vang','vinh'],'Thôn Phệ':['kim','vinh'],'Vô Hạ Hạn':['kim','vinh'],'Võ Đạo Tông Sư':['kim','vinh'],'Bách Hào Ấn':['vang','vinh']});
-Object.assign(TIERS,{'Titan Huyết Mạch':['kim','vinh'],'Trảm Thiên Bạt Kiếm Thuật':['kim','vinh'],'Chia 5/5':['vang','tuc'],'Bản Năng Dã Thú':['vang','vinh']});
+Object.assign(TIERS,{'Titan Huyết Mạch':['kim','vinh'],'Học Giả':['bac','vinh'],'Phao Cứu Sinh':['bac','vinh'],'Cược Trí Tuệ':['kim','vinh'],'Vay Nặng Lãi':['kim',3],'Thợ Săn Xu':['bac','vinh'],'Lãi Kép':['kim','vinh'],'Trảm Thiên Bạt Kiếm Thuật':['kim','vinh'],'Chia 5/5':['vang','tuc'],'Bản Năng Dã Thú':['vang','vinh'],'Cự Nhân Hóa':['kim','vinh'],'Kiếm Vực':['kim','vinh'],'Lục Nhãn':['kim','vinh'],'Phú Hộ':['bac','vinh'],'Mắt Ưng':['bac','vinh'],'Cuồng Nộ Tích Lũy':['vang','vinh'],'Mưa Kiếm Khí':['kim','vinh'],'Phá Giáp':['vang','vinh'],'Giáp Thích Nghi':['bac','vinh'],'Nhịp Chậm':['kim','vinh'],'Ý Chí Sinh Tồn':['vang','vinh'],'Canh Bạc Sinh Tử':['vang','vinh'],'Giao Kèo Máu':['kim','vinh']});
 const CORE_DESC={'Nghệ Thuật Bùng Nổ':'Đạn của bạn biến thành bom: nổ khi trúng, phá đạn xung quanh và gây thêm sát thương lan (+25% sát thương). Đến hết lượt chơi.',
  'Đèn Pin Phóng To':'Đạn của bạn to gấp 2 lần, dễ trúng boss hơn. Đến hết lượt chơi.',
  'Bồng Lai Kiếm Thuật':'Đòn đánh trở thành kiếm khí xuyên qua boss (+15% sát thương). Đến hết lượt chơi.',
@@ -3283,7 +3357,7 @@ function shotBomb(s){
 function bossWin(){
  jesterRestoreCores();
  const b=G.boss;if(!b||b.dead)return;b.dead=true;sgRestore();G.sgWrap=false;G.sgCr=[];G.sz=[];G.svA=0;P.root=0;P.mute=0;P.burn=0;P.ngT=0;P.ngMarks=null;P.frost=0;G.gust=null;G.poly=null;G.cuts=[];G.dark=0;G.vflip=0;G.vtel=0;if(b.d.ai==='void')G.vdCorpse={x:b.x,y:b.y,t:1.4};if(b.d.ai==='bugking'){G.bkCorpse={x:b.x,y:b.fy||b.y,t:2.4};G.bkFire=[]}
- const r=G.round,gold=b.fight?80+r*20:40+r*10;
+ const r=G.round,gold=Math.round((b.fight?80+r*20:40+r*10)*(P.lo_hunter?1.5:1));
  addCoin(gold);gainHP(b.fight?5:3);P.shield=Math.max(P.shield,1);
  G.pend.slow=Math.min(G.pend.slow,.8);G.pend.invincible=Math.max(G.pend.invincible||0,3);
  G.bullets=[];G.shots=[];burstParts(b.x,b.y,b.d.c,60);beep(880,.3,.08,'triangle');
@@ -3302,8 +3376,8 @@ function bossTick(dt){
   if(!s.dead){for(const q of G.bullets){if(ZOMBIE_HP[q.type]&&!q.dead&&Math.hypot(q.x-s.x,q.y-s.y)<(q.r||12)+8){s.dead=true;q.hp-=1;burstParts(q.x,q.y,'#84cc16',5);if(q.hp<=0){q.dead=true;burstParts(q.x,q.y,'#65a30d',16);if(q.type==='zgol')zGoliathDown(b)}break}}}
   if(s.dead){}
   else if(b&&!b.dead&&b.ts&&tsAbsorb(s))s.dead=true;
-  else if(b&&!b.dead&&!((s.sw||s.pc)&&s.hb)&&Math.hypot(s.x-b.x,s.y-b.y)<(b.hr||50)+(s.sz>1?8:0)+(s.sw?10:0)){if(s.sw||s.pc)s.hb=1;else s.dead=true;if(s.poi)b.poi=4;if(s.bomb)shotBomb(s);if(b.d.ai==='tortoise')tortHit(b,s);else if(b.d.ai==='bugking')bkHit(b,s);else if(b.d.ai==='vanngathi')vnHit(b,s);else if(b.d.ai==='sugia')sgHit(b,s);else if(b.d.ai==='huyetky')hkHit(b,s);else if(b.d.ai==='hondon')hdHit(b,s);else if(b.d.ai==='onha')onHit(b,s);else if(b.d.ai==='hiemhoa')ohHit(b,s);else if(!b.shield)b.hp-=s.dmg;else if(s.pierce)b.hp-=s.dmg*.3;else if(b.ngRef){ngReflect(b)}else if(b.cs&&b.cs.armorHP!==undefined)b.cs.armorHP--;b.hit=.12;burstParts(s.x,s.y,b.d.c,6)}
-  if(s.x<-20||s.x>W+20||s.y<-20||s.y>H+20){if(s.bomb&&!s.dead&&s.x>0&&s.x<W)shotBomb(s);s.dead=true}}
+  else if(b&&!b.dead&&!((s.sw||s.pc)&&s.hb)&&Math.hypot(s.x-b.x,s.y-b.y)<(b.hr||50)+(s.sz>1?8:0)+(s.sw?10:0)){if(s.sw||s.pc)s.hb=1;else s.dead=true;s.hitB=1;if(P.lo_eagle&&!s.eg)P.eagleN=(P.eagleN||0)+1;if(s.poi)b.poi=4;if(s.bomb)shotBomb(s);if(b.d.ai==='tortoise')tortHit(b,s);else if(b.d.ai==='bugking')bkHit(b,s);else if(b.d.ai==='vanngathi')vnHit(b,s);else if(b.d.ai==='sugia')sgHit(b,s);else if(b.d.ai==='huyetky')hkHit(b,s);else if(b.d.ai==='hondon')hdHit(b,s);else if(b.d.ai==='onha')onHit(b,s);else if(b.d.ai==='hiemhoa')ohHit(b,s);else if(!b.shield)b.hp-=s.dmg;else if(s.pierce)b.hp-=s.dmg*.3*(P.lo_breaker?2:1);else if(b.ngRef){ngReflect(b)}else if(b.cs&&b.cs.armorHP!==undefined)b.cs.armorHP--;b.hit=.12;burstParts(s.x,s.y,b.d.c,6)}
+  if(s.x<-20||s.x>W+20||s.y<-20||s.y>H+20){if(P.lo_eagle&&!s.hitB&&!s.eg)P.eagleN=0;if(s.bomb&&!s.dead&&s.x>0&&s.x<W)shotBomb(s);s.dead=true}}
  for(const s of G.shots)if(s.dead&&s.x>0&&s.x<W&&s.y>0&&s.y<H){foolShotBurst(s);bearShotBurst(s);mageShotBurst(s);kilShotBurst(s);astShotBurst(s);kaiShotBurst(s);csmShotBurst(s);okrShotBurst(s);wkShotBurst(s);anyShotBurst(s);hanShotBurst(s);milShotBurst(s)}
  G.shots=G.shots.filter(s=>!s.dead);
  if(b&&!b.dead&&b.poi>0){b.poi-=dt;b.pz=(b.pz||0)+dt;if(b.pz>=.5){b.pz=0;if(!b.shield)b.hp-=Math.max(3,b.max*.0025);burstParts(b.x+rnd(-20,20),b.y+rnd(-20,20),'#22c55e',3)}}
@@ -7241,7 +7315,146 @@ function renderHelpBullets(){
    row.append(vis,txt);box.appendChild(row);
  });
 }
-$('bHelp').onclick=()=>{$('help').classList.toggle('hide');renderHelpBullets()};
+
+/* ============ THƯ VIỆN (thay mục Cách chơi) ============ */
+const HELP_BASE=$('help').innerHTML;
+$('bHelp').textContent='📚 Thư viện';
+(function(){
+ const ov=document.createElement('div');ov.id='lib';ov.className='ov hide';
+ ov.innerHTML='<div class="md" style="max-width:720px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><button class="btn" id="libBack" style="margin:0">⬅ Quay lại</button><h2 id="libTitle" style="margin:0;font-size:20px;flex:1">📚 Thư viện</h2><button class="btn" id="libClose" style="margin:0">✖</button></div><div id="libBody"></div></div>';
+ document.body.appendChild(ov);
+ const body=ov.querySelector('#libBody'),title=ov.querySelector('#libTitle');
+ const stack=[];   // mỗi phần tử: hàm vẽ màn hình
+ const sub='font-size:12px;color:#94a3b8';
+ const card='display:flex;gap:10px;align-items:center;padding:10px;margin:6px 0;border:1px solid #26334d;border-radius:10px;background:#0f172a;cursor:pointer';
+ const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const bn={};HELP_BULLETS.forEach(h=>bn[h[0]]=h[1]);
+ const mapName=id=>{const m=MAPS.find(x=>x.id===id);return m?m.name:id};
+ function bulletCanvas(t,size){
+   const cv=document.createElement('canvas');cv.width=cv.height=size;cv.style.cssText='width:'+size+'px;height:'+size+'px;border-radius:8px;background:#0b1220;flex:none';
+   const g2=cv.getContext('2d');const old=ctx;ctx=g2;
+   try{g2.scale(size/56,size/56);const b=BT[t].mk();b.type=t;b.x=28;b.y=28;b.vx=1;b.vy=0;b.age=0;b.noHit=true;if(BT[t].trail)b.tr=[];drawBullet(b)}catch(e){}finally{ctx=old}
+   return cv;
+ }
+ function iconBox(txt,size,col){const d=document.createElement('div');d.style.cssText='width:'+size+'px;height:'+size+'px;border-radius:8px;background:#0b1220;flex:none;display:flex;align-items:center;justify-content:center;font-size:'+Math.round(size*.5)+'px;'+(col?'border:2px solid '+col:'');d.textContent=txt;return d}
+ function show(fn,t){title.textContent=t;body.innerHTML='';body.scrollTop=0;fn(body);ov.querySelector('.md').scrollTop=0}
+ function go(fn,t){stack.push({fn,t});show(fn,t)}
+ function back(){if(stack.length>1){stack.pop();const c=stack[stack.length-1];show(c.fn,c.t)}else close()}
+ function close(){ov.classList.add('hide');stack.length=0}
+ function row(vis,html,onclick){const r=document.createElement('div');r.style.cssText=card;if(vis)r.appendChild(vis);const tx=document.createElement('div');tx.style.flex='1';tx.innerHTML=html;r.appendChild(tx);if(onclick)r.onclick=onclick;return r}
+ function info(el,lines){const d=document.createElement('div');d.style.cssText='font-size:13px;line-height:1.7;color:#cbd5e1;margin-top:10px';d.innerHTML=lines.map(l=>'<div>'+l+'</div>').join('');el.appendChild(d)}
+ // ---- Menu chính
+ function home(el){
+   const cats=[['💥','Các loại đạn',HELP_BULLETS.length+' loại',bulletsList],['👑','Boss',Object.keys(BOSSES).length+' boss',bossList],['🗺️','Bản đồ',MAPS.length+' bản đồ',mapList],['🧩','Lõi (thẻ hiệu ứng)',BUFFS.filter(b=>!b.t.startsWith('Môi trường:')).length+' lõi',coreList],['⚔️','Kỹ năng chủ động',Object.keys(SKDEF).length+' kỹ năng',skillList],['📖','Cách chơi','Điều khiển & luật chơi',howTo]];
+   cats.forEach(([ic,n,c,fn])=>el.appendChild(row(iconBox(ic,48),'<b style="color:#e2e8f0;font-size:15px">'+n+'</b><br><span style="'+sub+'">'+c+'</span>',()=>go(fn,ic+' '+n))));
+ }
+ function howTo(el){const d=document.createElement('div');d.style.cssText='font-size:13px;line-height:1.7;color:#cbd5e1';d.innerHTML=HELP_BASE;el.appendChild(d)}
+ // ---- Đạn
+ function bulletsList(el){HELP_BULLETS.forEach(([t,n,d,icon])=>{const vis=icon?iconBox(icon,56):(BT[t]?bulletCanvas(t,56):iconBox('•',56));el.appendChild(row(vis,'<b style="color:#e2e8f0">'+esc(n)+'</b><br><span style="'+sub+'">'+esc(d)+'</span>',()=>go(e=>bulletDetail(e,t,n,d,icon),'💥 '+n)))})}
+ function bulletDetail(el,t,n,d,icon){
+   const top=document.createElement('div');top.style.cssText='display:flex;gap:14px;align-items:center';top.appendChild(icon?iconBox(icon,112):(BT[t]?bulletCanvas(t,112):iconBox('•',112)));
+   const tx=document.createElement('div');tx.innerHTML='<b style="font-size:18px;color:#e2e8f0">'+esc(n)+'</b><br><span style="font-size:13px;color:#cbd5e1">'+esc(d)+'</span>';top.appendChild(tx);el.appendChild(top);
+   const B=BT[t]||{},lines=[];
+   if(B.min!==undefined)lines.push('📈 <b>Xuất hiện từ vòng:</b> '+B.min);
+   if(B.wt!==undefined)lines.push('🎲 <b>Tần suất (trọng số):</b> '+B.wt);
+   if(B.c)lines.push('🎨 <b>Màu đặc trưng:</b> <span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:'+B.c+';vertical-align:middle"></span> '+B.c);
+   const fav=MAPS.filter(m=>(m.fav||[]).includes(t)).map(m=>m.name),no=MAPS.filter(m=>(m.no||[]).includes(t)).map(m=>m.name);
+   if(fav.length)lines.push('🗺️ <b>Hay xuất hiện ở:</b> '+esc(fav.join(', ')));
+   if(no.length)lines.push('🚫 <b>Không xuất hiện ở:</b> '+esc(no.join(', ')));
+   const envs=Object.keys(ENV_POOL).filter(k=>ENV_POOL[k].includes(t));if(envs.length)lines.push('🏞️ <b>Đạn đặc trưng của môi trường/map:</b> '+esc(envs.map(mapName).join(', ')));
+   if(!lines.length)lines.push('Đạn đặc biệt của Boss hoặc sự kiện.');
+   info(el,lines);
+ }
+ // ---- Boss
+ /* Kỹ năng từng Boss (theo ai) – hiển thị trong Thư viện */
+ const BOSS_SK={
+  overload:[['Mưa đạn gia tốc + Laser cao','Đạn rơi nối tiếp như phím đàn kèm 1 laser tầm cao – ép cúi.'],['Laser thấp + Cầu điện từ','Laser sát sàn ép nhảy, cầu điện từ và đạn bám trục X. Trúng điện bị Tê Liệt (Kháng Điện thì không).'],['Thuấn di / Ngự phong','Xa thì thuấn di, gần thì lướt theo gió.']],
+  thunder:[['Thiên Kiếp (3 đạo sét)','Sét giáng theo nhịp, mỗi đạo tỏa xung điện sát sàn.'],['Lôi Châu Liên Kết','Dây điện ngang tầm đầu (cúi) hoặc sát sàn (nhảy).'],['Khóa góc','Xích từ mép tường gần bạn nhất, thu hẹp chỗ đứng.'],['Sàn lửa Phẫn Nộ','Khi nổi giận đốt sàn ở nửa xa người chơi.']],
+  sins:[['Cầu hắc ám (Lười Biếng)','Hút nhẹ bạn về phía boss.'],['Axit / Lửa / Hàm','Các đòn tội lỗi: vũng axit, lửa và hàm cắn.'],['Bão tuyết','Làm chậm & khó nhìn trong vài giây.']],
+  sv0:[['Pha 1 – Đạn lục giác/tam giác','Đòn đạn hình khối nhiều hướng.'],['Pha 2 – Lưới Quét (66%)','Quét lưới đạn khắp sân.'],['Pha 3 – Sụp Đổ (33%)','Đòn dày và nhanh hơn.']],
+  casino:[['Vòng Quay May Mắn','Quay 1,5 giây trong lúc boss ra chiêu; kết quả áp dụng khi dừng.'],['Bài / Xúc xắc / Xu / Bom','Bốn loại đạn đặc trưng sòng bạc.'],['Khiên may mắn','Bắn trúng boss khi đúng điều kiện sẽ tích 🍀 Khiên.']],
+  yuki:[['Vuốt & Đuôi','Lao tới, quét vuốt tầm đầu (cúi) rồi quất đuôi sát sàn (nhảy/lướt).'],['Hơi thở / Hoa băng / Cột băng','Ba kiểu băng, chạm sàn đầu tiên nhắm đúng chỗ bạn đứng.'],['Vệt sương','Tồn tại 2 giây, dẫm vào +1 tầng Sương Giá.']],
+  void:[['Đảo trọng lực','Cảnh báo rồi bạn rơi lên trần.'],['Trọng lực yếu','Nhảy bổng hơn.'],['Mìn / Giếng hút','Đặt mìn trên đường nhảy và giếng kéo bạn trôi.'],['Khe chém & Cổng không gian','Hai vết song song chừa hành lang; cổng đóng chỗ cũ, mở chỗ mới.']],
+  blade:[['Ngự Đao','Có dấu hiệu ngắm trước khi lướt.'],['Vạn Kiếm Quy Tông','Mưa kiếm từ trên.'],['Phi Kiếm Liên Hoàn','Chuỗi kiếm bay liên tiếp.'],['Kiếm Trận Xoay Quét','Vòng kiếm xoay quét sân.'],['Khai Thiên Nhất Kiếm','Tụ lực rồi chém một nhát cực mạnh.']],
+  spirit:[['Ngọc vương miện báo trước','Ngọc đổi màu báo hệ đạn sắp tới.'],['Băng / Độc / Lửa','Gọi đạn theo hệ đã báo.']],
+  zombie:[['Phải hạ zombie trước','Boss chỉ bị thương khi hết zombie; mỗi loại cần số đạn khác nhau.'],['Thả bọc trứng','Chạm trứng để phá trước khi nở (không mất máu).'],['Phun bào tử','Gây Nhiễm Độc.'],['Tiến hóa toàn sân','Zombie mạnh lên. Ném lõi độc ngược làm Nữ Hoàng mất 15% máu.']],
+  cube:[['Phình to','Chuỗi cầu nhỏ báo trước rồi phình to bịt lối (luôn chừa khe).'],['Lưới quét','Cả hàng ô nổ lần lượt, chừa cột an toàn.'],['Đa giác / Nảy / Bóng ma','Đa giác, cầu nảy và bóng ma. Từ vòng 6 chồng tới 3 đòn.'],['3 pha','Pha tăng theo máu (66% / 33%) và có Độc Huyền Xà, Thủ Hộ.']],
+  cthulhu:[['Cổ Thần thức tỉnh','Mở pha mạnh hơn.'],['Xúc tu / Đứt dây','Quất xúc tu và kéo bạn.'],['Hút máu','Hút máu bạn để hồi cho mình.']],
+  vampire:[['Kết Ấn Huyết Nguyệt','Không bị trúng đòn 3 giây thì hồi máu chậm.'],['Sương máu','Biến mất rồi hiện ra gần bạn.'],['Dây hút máu','Khóa mục tiêu trước khi ném.'],['Tóm 3 đợt','Tay không bắt bạn qua 3 đợt.']],
+  dragon:[['Giáp Vảy Rồng','Phải phá vỡ để Cự Long choáng.'],['Dậm chân – Động đất','Kích hoạt động đất của bản đồ.'],['Nhịp Đập Tổ Mẫu / Chướng khí','Tơ dính, dịch ăn mòn và khí độc lan từ mép tường.'],['Lực hút Quy Khư','Báo trước 1,2s rồi hút bạn vào tâm xoáy.']],
+  sword:[['Sa Thạch Phóng Trượng','Loạt đạn cát hình quạt nhắm bạn.'],['Bão Cát Phán Quyết','Bão cát quét sân.'],['Trói Buộc Linh Hồn','🪢 Trói chân và 🤐 Câm lặng.'],['Nghi Thức Tế Thần Mặt Trời','Đạn thiêu đốt 🔥 diện rộng.']],
+  pharaoh:[['Trùng Sinh','Hết máu hồi sinh vào giai đoạn 2.'],['Nghi Thức Đăng Thần','Sát thương tăng theo từng tầng.'],['Bắn thẳng 3 phát','Mỗi phát có vạch ngắm 0,28s.'],['Chúc Phúc','Vòng hồi máu: bắn dồn để phá vỡ, boss choáng.']],
+  jester:[['Tiết mục','10 giây một lần, kéo dài 6 giây.'],['Đoàn xiếc','Thêm bản sao theo mốc Điểm Vui Vẻ 30/60/90.'],['Chết Thay','Hiến tế bản sao để hồi 30% máu.'],['Đạn bất ngờ','Ngẫu nhiên, to dần theo điểm vui vẻ.']],
+  ngu:[['Cáp Mô','Kéo bạn bằng lưỡi rồi cắn.'],['Bò Cạp / Xà Độc','Đuôi bọ cạp, rắn độc.'],['Rết Độc','Khiên phản đòn + Ấn Rết – đừng bắn!'],['Nhện Độc','Kén tơ làm choáng.'],['Ngũ Độc Tề Phát','Combo: Nhện → Cáp Mô → Bò Cạp → Xà Độc.'],['Đan dược gỡ ấn','Giải Ấn cho bạn.']],
+  tortoise:[['Thủy triều','Vòng sóng: cung đậm nguy hiểm / cung nhạt an toàn.'],['Giọt nước','Lơ lửng rồi rơi.'],['Hút Quy Khư','Hút bạn về boss.'],['Lột xác & Giáp Gai','Kén bảo vệ, phá kén; chạm gai bị phản.']],
+  bugking:[['Tiến hóa','Ấu Trùng → Thiếu Niên → Trưởng Thành → Đỉnh Phong.'],['Xung Phong Lửa','Lao tới để lại vệt lửa trên sàn.'],['Tấn Công / Huyết Nộ','Sóng xung kích, Huyết Nộ đánh kép.'],['Cuồng Bạo','Mất dần máu, hết hạn thì Kiệt sức.']],
+  vanngathi:[['Khí Thế Vạn Ngã','Sóng lan khắp bản đồ, chỉ lướt (bất tử) mới né.'],['Cự Thủ','Mặt đất phát sáng đỏ 0,6s rồi bàn tay khổng lồ trồi lên.'],['Thiên Thủ','Hàng chục tay xương lao từ hai bên và trên cao, đẩy lùi.'],['Nghịch Lưu Hộ Thân Ấn','Hấp thụ 80% sát thương thành bùa cường hóa; xả thành sóng xung kích.'],['Bếp Trưởng / Nhóm Lửa','Cắt bám theo bạn 8s và lửa dồn nhịp.']],
+  nguyenvuong:[['Cắt','Đường chém bay, bám theo khi Bếp Trưởng.'],['Nhóm Lửa','Cột lửa có báo hiệu.'],['Kỵ Sĩ Hô Hấp Pháp','Kiếm thuật mạnh và rộng hơn.'],['Kỵ Sĩ Thủ Hộ','Giáp huyết giảm 75% sát thương.'],['Vô Hình Trảm','Sát thương gần như vô hình quanh boss, chỉ có vòng nhiễu báo hiệu.']],
+  huyetky:[['Thánh Kiếm','Kiếm bay và chém vùng sau báo hiệu.'],['Vô Hình Trảm','Vệt chém huyết sắc.'],['Thủ Hộ','Kết giới huyết ngọc lục giác, xung lực đẩy lùi khi kết thúc.'],['Nội Thương / Tích Sát','Cộng dồn đòn gây thêm sát thương.'],['Đàn Quạ','8s giảm 50% sát thương nhận vào.']],
+  hiemhoa:[['Vuốt cận chiến','Vuốt, lên, chéo, đâm, phục kích.'],['Nội Thương / Tích Sát','5 dấu Nội Thương, Tích Sát tăng dần.'],['Đàn Quạ','8s giảm 50% sát thương nhận vào.'],['Pha bạo liệt','Lộ đầu quạ, đánh nhanh hơn.']],
+  onha:[['Truy Kích','Báo hiệu rồi bám sát cận chiến.'],['Ẩn Sát','Vòng lông vũ báo điểm xuất hiện.'],['Đàn Quạ','Hóa thành bầy quạ.'],['Nội Thương / Tích Sát','Cộng dồn gây thêm sát thương.']],
+  hondon:[['Chùy Hư Vô','Bay / cắm đất / thu về kèm xích.'],['Tay Hư Không','Bàn tay hư không giáng xuống.'],['Hố đen Hỗn Độn Bạo','Hút rồi nổ.'],['Vết nứt không gian','Báo trước rồi gây sát thương 3s.'],['Hỗn Độn Đồng Hóa','Phase 2: khiên hấp thụ sát thương.']],
+  sugia:[['Thời Chi Thủ','Cướp lõi bằng cầu thời gian; chạm cầu hoặc bắn để đoạt lại.'],['Khóa Thời Gian','Sóng xung kích tím, lướt đúng lúc để né.'],['Khởi Động Lại','Hồi máu – đánh nặng để ngắt.'],['Thời Gian Che Lấp','Che khuất tầm nhìn, có tia lóe báo vị trí.'],['Hồi Quy Vết Nứt & Đứt Gãy Không Gian','Hố sàn tua ngược; hai rìa màn hình nối thông.']]
+ };
+ function bossSkills(el,d,k){
+   const arr=BOSS_SK[d.ai]||BOSS_SK[k];if(!arr)return;
+   const h=document.createElement('div');h.style.cssText='margin-top:14px;font-weight:bold;color:#e2e8f0;font-size:15px';h.textContent='💢 Kỹ năng của Boss ('+arr.length+')';el.appendChild(h);
+   arr.forEach(([n,t])=>{const r=document.createElement('div');r.style.cssText='margin:6px 0;padding:8px 10px;border-left:3px solid '+(d.c||'#f87171')+';background:#0f172a;border-radius:6px;font-size:13px;line-height:1.5;color:#cbd5e1';r.innerHTML='<b style="color:#e2e8f0">'+esc(n)+'</b><br>'+esc(t);el.appendChild(r)});
+ }
+ function bossList(el){Object.keys(BOSSES).forEach(k=>{const d=BOSSES[k];el.appendChild(row(iconBox(d.e||'👑',56,d.c),'<b style="color:#e2e8f0">'+esc(d.n)+'</b><br><span style="'+sub+'">Bản đồ: '+esc(mapName(k))+'</span>',()=>go(e=>bossDetail(e,k),(d.e||'👑')+' '+d.n)))})}
+ function bossDetail(el,k){
+   const d=BOSSES[k],top=document.createElement('div');top.style.cssText='display:flex;gap:14px;align-items:center';top.appendChild(iconBox(d.e||'👑',96,d.c));
+   const tx=document.createElement('div');tx.innerHTML='<b style="font-size:18px;color:'+(d.c||'#e2e8f0')+'">'+esc(d.n)+'</b><br><span style="'+sub+'">Boss của bản đồ '+esc(mapName(k))+'</span>';top.appendChild(tx);el.appendChild(top);
+   const m=MAPS.find(x=>x.id===k),pool=ENV_POOL[k]||(m&&m.fav)||[];
+   const L=['📍 <b>Bản đồ:</b> '+esc(mapName(k)),
+    '🎲 <b>Xuất hiện:</b> ngẫu nhiên ở vòng có bản đồ này (có thể bật chế độ Boss mỗi vòng trong menu).',
+    '⏱️ <b>Vòng 1–3:</b> Boss dạng <i>sống sót</i> – chịu đựng đến hết thời gian, máu Boss tự giảm dần.',
+    '⚔️ <b>Từ vòng 4:</b> Boss dạng <i>chiến đấu</i> – bấm J / nút Bắn để hạ gục. Thời gian vòng tối thiểu 55 giây; hết giờ Boss nổi giận.',
+    '❤️ <b>Máu (xấp xỉ):</b> vòng 4 ≈ '+Math.round(1.5*(220+50*4))+', vòng 8 ≈ '+Math.round(1.5*(220+50*8))+', vòng 12 ≈ '+Math.round(1.5*(220+50*12))+' (nhiều thanh máu khi lên vòng cao).',
+    '🔥 <b>Nổi giận:</b> khi máu dưới 40%, Boss ra đòn nhanh và mạnh hơn.',
+    '🏆 <b>Phần thưởng khi hạ:</b> xu (80 + 20×vòng với Boss chiến đấu), hồi máu, 1 giáp, các vòng sau đạn chậm hơn 20%.'];
+   if(pool.length)L.push('💥 <b>Đạn đặc trưng của bản đồ:</b> '+esc(pool.map(t=>bn[t]||t).join(', ')));
+   info(el,L);
+   bossSkills(el,d,k);
+ }
+ // ---- Map
+ function mapList(el){MAPS.forEach(m=>{const sw=document.createElement('div');sw.style.cssText='width:56px;height:56px;border-radius:8px;flex:none;border:2px solid '+(m.acc||'#334155')+';background:linear-gradient('+(m.c&&m.c[0]||'#000')+','+(m.c&&m.c[1]||'#111')+')';const bs=BOSSES[m.id];
+   el.appendChild(row(sw,'<b style="color:#e2e8f0">'+esc(m.name)+'</b><br><span style="'+sub+'">'+(bs?'Boss: '+esc(bs.n):'Không có Boss riêng')+'</span>',()=>go(e=>mapDetail(e,m),'🗺️ '+m.name)))})}
+ function mapDetail(el,m){
+   const sw=document.createElement('div');sw.style.cssText='height:90px;border-radius:10px;border:2px solid '+(m.acc||'#334155')+';background:linear-gradient('+(m.c&&m.c[0]||'#000')+','+(m.c&&m.c[1]||'#111')+');position:relative;overflow:hidden';
+   const fl=document.createElement('div');fl.style.cssText='position:absolute;left:0;right:0;bottom:0;height:14px;background:'+(m.fl||'#0f172a');sw.appendChild(fl);el.appendChild(sw);
+   const bs=BOSSES[m.id],L=['🗺️ <b>Tên:</b> '+esc(m.name),'🧱 <b>Bục đứng:</b> '+((m.plat||[]).length)+' bục'];
+   L.push('💥 <b>Đạn ưu tiên:</b> '+((m.fav||[]).length?esc(m.fav.map(t=>bn[t]||t).join(', ')):'—'));
+   L.push('🚫 <b>Đạn bị loại:</b> '+((m.no||[]).length?esc(m.no.map(t=>bn[t]||t).join(', ')):'không có'));
+   if(ENV_POOL[m.id])L.push('🏞️ <b>Khi chọn làm môi trường:</b> chỉ có đạn '+esc(ENV_POOL[m.id].map(t=>bn[t]||t).join(', ')));
+   L.push('👑 <b>Boss:</b> '+(bs?esc(bs.n):'chưa có'));
+   info(el,L);
+   if(bs){const b=row(iconBox(bs.e||'👑',48,bs.c),'<b style="color:#e2e8f0">'+esc(bs.n)+'</b><br><span style="'+sub+'">Xem chi tiết Boss</span>',()=>go(e=>bossDetail(e,m.id),(bs.e||'👑')+' '+bs.n));b.style.marginTop='10px';el.appendChild(b)}
+ }
+ // ---- Lõi
+ let coreTier='all';
+ function coreList(el){
+   const bar=document.createElement('div');bar.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px';
+   [['all','Tất cả'],['bac','🥈 Bạc'],['vang','🥇 Vàng'],['kim','💎 Kim cương']].forEach(([k,n])=>{const b=document.createElement('button');b.className='btn';b.style.cssText='margin:0;padding:6px 10px;font-size:13px'+(coreTier===k?';border-color:#fbbf24':'');b.textContent=n;b.onclick=()=>{coreTier=k;show(coreList,stack[stack.length-1].t)};bar.appendChild(b)});el.appendChild(bar);
+   BUFFS.filter(b=>!b.t.startsWith('Môi trường:')&&(coreTier==='all'||b.tier===coreTier)).forEach(b=>el.appendChild(row(iconBox(b.ic||'✨',48,TIER_COL[b.tier]),'<b style="color:#e2e8f0">'+esc(b.t)+'</b>'+(b.risk?' <span style="color:#f87171;font-size:11px">⚠ rủi ro</span>':'')+'<br><span style="font-size:11px;color:'+TIER_COL[b.tier]+'">'+TIER_NAME[b.tier]+' · '+durText(b.dur)+'</span><br><span style="'+sub+'">'+esc(b.d).slice(0,90)+(String(b.d).length>90?'…':'')+'</span>',()=>go(e=>coreDetail(e,b),(b.ic||'✨')+' '+b.t))));
+ }
+ function coreDetail(el,b){
+   const top=document.createElement('div');top.style.cssText='display:flex;gap:14px;align-items:center';top.appendChild(iconBox(b.ic||'✨',96,TIER_COL[b.tier]));
+   const tx=document.createElement('div');tx.innerHTML='<b style="font-size:18px;color:#e2e8f0">'+esc(b.t)+'</b><br><span style="color:'+TIER_COL[b.tier]+'">'+TIER_NAME[b.tier]+'</span>';top.appendChild(tx);el.appendChild(top);
+   const L=['📜 <b>Mô tả:</b> '+esc(b.d),'⏳ <b>Thời hạn:</b> '+durText(b.dur)];
+   if(b.skill)L.push('⌨️ <b>Loại:</b> kỹ năng chủ động'+(SKDEF[b.skill]?' – phím '+SKDEF[b.skill].k.toUpperCase()+', hồi chiêu '+(SKDEF[b.skill].cd>=999?'dùng 1 lần':SKDEF[b.skill].cd+'s'):''));
+   if(/Chỉ xuất hiện khi/.test(b.d))L.push('🔗 <b>Lõi có điều kiện:</b> chỉ rút được khi đã đạt điều kiện ghi trong mô tả.');
+   if(b.risk)L.push('⚠️ <b>Thẻ viền đỏ:</b> có đánh đổi rủi ro cao.');
+   L.push('🎁 <b>Cách nhận:</b> chọn 1 trong 3 thẻ sau mỗi vòng (Bạc 60% · Vàng 30% · Kim cương 10%).');
+   info(el,L);
+ }
+ // ---- Kỹ năng
+ function skillList(el){Object.keys(SKDEF).forEach(id=>{const d=SKDEF[id],card0=BUFFS.find(b=>b.skill===id||(b.d&&b.d.indexOf('['+(d.k||'').toUpperCase()+']')>=0));
+   el.appendChild(row(iconBox((d.n.match(/^\S+/)||['⚔️'])[0],48),'<b style="color:#e2e8f0">'+esc(d.n)+'</b><br><span style="'+sub+'">Phím '+esc((d.k||'').toUpperCase())+' · '+(d.cd>=999?'dùng 1 lần':'hồi chiêu '+d.cd+'s')+(card0?' · '+esc(String(card0.d).slice(0,100)):'')+'</span>'))})}
+ ov.querySelector('#libBack').onclick=back;ov.querySelector('#libClose').onclick=close;
+ ov.addEventListener('click',e=>{if(e.target===ov)close()});
+ $('bHelp').onclick=()=>{stack.length=0;ov.classList.remove('hide');go(home,'📚 Thư viện')};
+})();
 
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('gesturestart',e=>e.preventDefault());
