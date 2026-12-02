@@ -2876,5 +2876,285 @@
     23
    ]
   }
+ },
+ {
+  "id": "tiensida",
+  "name": "Heo Tiến Sĩ Đá",
+  "price": 3500,
+  "img": "img/skins/tiensida.png",
+  "anim": {
+   "idle": [
+    1,
+    2,
+    1,
+    2,
+    3
+   ],
+   "run": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "jump": [
+    16
+   ],
+   "apex": [
+    17
+   ],
+   "fall": [
+    18
+   ],
+   "land": [
+    19
+   ],
+   "crouch": [
+    20
+   ],
+   "dash": [
+    22
+   ],
+   "hurt": [
+    23
+   ],
+   "stun": [
+    24
+   ]
+  }
+ },
+ {
+  "id": "ngaovuong",
+  "name": "Heo Ngạo Vương",
+  "price": 3500,
+  "img": "img/skins/ngaovuong.png",
+  "anim": {
+   "idle": [
+    1,
+    2,
+    3,
+    2
+   ],
+   "run": [
+    4,
+    6
+   ],
+   "jump": [
+    6
+   ],
+   "apex": [
+    4
+   ],
+   "fall": [
+    5
+   ],
+   "land": [
+    2
+   ],
+   "crouch": [
+    14
+   ],
+   "dash": [
+    11
+   ],
+   "hurt": [
+    18
+   ],
+   "stun": [
+    19
+   ]
+  }
+ },
+ {
+  "id": "titan",
+  "name": "Heo Titan",
+  "price": 3800,
+  "img": "img/skins/titan.png",
+  "anim": {
+   "idle": [
+    1,
+    2,
+    3,
+    2
+   ],
+   "run": [
+    5,
+    6
+   ],
+   "jump": [
+    6
+   ],
+   "apex": [
+    5
+   ],
+   "fall": [
+    6
+   ],
+   "land": [
+    12
+   ],
+   "crouch": [
+    12
+   ],
+   "dash": [
+    13
+   ],
+   "hurt": [
+    21
+   ],
+   "stun": [
+    22
+   ]
+  }
+ },
+ {
+  "id": "byakuya",
+  "name": "Heo Byakuya Kuchiki",
+  "price": 4000,
+  "img": "img/skins/byakuya.png",
+  "anim": {
+   "idle": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "run": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "jump": [
+    14
+   ],
+   "apex": [
+    15
+   ],
+   "fall": [
+    15
+   ],
+   "land": [
+    16
+   ],
+   "crouch": [
+    17
+   ],
+   "dash": [
+    19
+   ],
+   "hurt": [
+    20
+   ],
+   "stun": [
+    21
+   ]
+  }
+ },
+ {
+  "id": "hoangde",
+  "name": "Hoàng Đế Bóng Tối",
+  "price": 4000,
+  "img": "img/skins/hoangde.png",
+  "anim": {
+   "idle": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "run": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "jump": [
+    15
+   ],
+   "apex": [
+    16
+   ],
+   "fall": [
+    17
+   ],
+   "land": [
+    18
+   ],
+   "crouch": [
+    19
+   ],
+   "dash": [
+    21
+   ],
+   "hurt": [
+    22
+   ],
+   "stun": [
+    23
+   ]
+  }
+ },
+ {
+  "id": "sesshomaru",
+  "name": "Heo Sesshomaru",
+  "price": 4000,
+  "img": "img/skins/sesshomaru.png",
+  "anim": {
+   "idle": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "run": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "jump": [
+    13
+   ],
+   "apex": [
+    14
+   ],
+   "fall": [
+    15
+   ],
+   "land": [
+    16
+   ],
+   "crouch": [
+    16
+   ],
+   "dash": [
+    19
+   ],
+   "hurt": [
+    21
+   ],
+   "stun": [
+    22
+   ]
+  }
  }
 ]

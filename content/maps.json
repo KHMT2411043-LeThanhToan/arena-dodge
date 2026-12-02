@@ -1087,5 +1087,117 @@
       "icicle",
       "boulder"
     ]
+  },
+  {
+    "id": "minhvuc",
+    "name": "Minh Vực",
+    "c": [
+      "#0b0820",
+      "#2a1d4f"
+    ],
+    "acc": "#a78bfa",
+    "fl": "#14102a",
+    "plat": [
+      [
+        150,
+        370,
+        140
+      ],
+      [
+        610,
+        370,
+        140
+      ]
+    ],
+    "bg": "img/maps/minhvuc.jpg",
+    "gy": 690,
+    "fav": [
+      "bolt",
+      "nova",
+      "homing",
+      "phantom",
+      "orb",
+      "sine",
+      "expanding",
+      "gravity"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle"
+    ]
+  },
+  {
+    "id": "dalau",
+    "name": "Dạ Lâu",
+    "c": [
+      "#08080c",
+      "#2a2a33"
+    ],
+    "acc": "#e5e7eb",
+    "fl": "#1c1c20",
+    "plat": [
+      [
+        200,
+        375,
+        140
+      ],
+      [
+        560,
+        375,
+        140
+      ]
+    ],
+    "bg": "img/maps/dalau.jpg",
+    "gy": 680,
+    "fav": [
+      "boomerang",
+      "sniper",
+      "laser",
+      "sine",
+      "high",
+      "rain",
+      "phantom",
+      "splitter"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle"
+    ]
+  },
+  {
+    "id": "thanvan",
+    "name": "Thần Vẫn Chi Địa",
+    "c": [
+      "#1a0d14",
+      "#3b1a1a"
+    ],
+    "acc": "#fca5a5",
+    "fl": "#1c1a22",
+    "plat": [
+      [
+        390,
+        365,
+        120
+      ]
+    ],
+    "bg": "img/maps/thanvan.jpg",
+    "gy": 650,
+    "fav": [
+      "meteor",
+      "bomb",
+      "boulder",
+      "burst",
+      "nova",
+      "expanding",
+      "roller",
+      "homing"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle"
+    ]
   }
 ]
