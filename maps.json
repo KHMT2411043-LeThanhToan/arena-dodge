@@ -1,0 +1,1203 @@
+[
+  {
+    "id": "lab",
+    "name": "Phòng Thí Nghiệm",
+    "c": [
+      "#050816",
+      "#101a40"
+    ],
+    "acc": "#22d3ee",
+    "fl": "#0f172a",
+    "plat": [
+      [
+        150,
+        360,
+        140
+      ],
+      [
+        610,
+        360,
+        140
+      ]
+    ],
+    "fav": [
+      "bolt",
+      "chain",
+      "beam",
+      "laser",
+      "venom",
+      "mine",
+      "sniper"
+    ],
+    "no": [
+      "meteor",
+      "boulder",
+      "frost"
+    ]
+  },
+  {
+    "id": "temple",
+    "name": "Độ Kiếp Trận Pháp",
+    "c": [
+      "#1a0606",
+      "#3f1010"
+    ],
+    "acc": "#fbbf24",
+    "fl": "#3b1a06",
+    "plat": [
+      [
+        380,
+        330,
+        140
+      ]
+    ],
+    "fav": [
+      "bolt",
+      "meteor",
+      "nova",
+      "homing",
+      "burst",
+      "bomb",
+      "expanding",
+      "phantom",
+      "boomerang"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "blackhole"
+    ]
+  },
+  {
+    "id": "dungeon",
+    "name": "Hầm Ngục Cổ",
+    "c": [
+      "#0b0b10",
+      "#22222c"
+    ],
+    "acc": "#a1a1aa",
+    "fl": "#27272a",
+    "plat": [
+      [
+        110,
+        380,
+        120
+      ],
+      [
+        670,
+        380,
+        120
+      ],
+      [
+        395,
+        300,
+        110
+      ]
+    ],
+    "fav": [
+      "boulder",
+      "stalac",
+      "pendulum",
+      "mine",
+      "spike",
+      "roller",
+      "bomb",
+      "venom",
+      "shock"
+    ],
+    "no": [
+      "blackhole",
+      "portal",
+      "meteor",
+      "bolt"
+    ]
+  },
+  {
+    "id": "minimal",
+    "name": "Tối Giản Tương Phản",
+    "c": [
+      "#000",
+      "#000"
+    ],
+    "acc": "#ffffff",
+    "fl": "#111",
+    "plat": [
+      [
+        300,
+        350,
+        300
+      ]
+    ],
+    "fav": [
+      "laser",
+      "beam",
+      "sniper",
+      "nova",
+      "boomerang",
+      "high",
+      "accel",
+      "bouncer"
+    ],
+    "no": [
+      "meteor",
+      "frost",
+      "venom"
+    ]
+  },
+  {
+    "id": "space",
+    "name": "Trạm Vũ Trụ",
+    "c": [
+      "#020617",
+      "#1e1b4b"
+    ],
+    "acc": "#c084fc",
+    "fl": "#1e1b4b",
+    "plat": [
+      [
+        260,
+        320,
+        120
+      ],
+      [
+        520,
+        260,
+        120
+      ]
+    ],
+    "fav": [
+      "meteor",
+      "blackhole",
+      "nova",
+      "gravity",
+      "portal",
+      "phantom",
+      "boomerang",
+      "accel",
+      "sniper"
+    ],
+    "no": [
+      "boulder",
+      "roller",
+      "stalac",
+      "spike",
+      "shock"
+    ]
+  },
+  {
+    "id": "casino",
+    "name": "Sòng Bạc Ánh Đèn",
+    "c": [
+      "#1a0508",
+      "#2a0c14"
+    ],
+    "acc": "#fbbf24",
+    "fl": "#14532d",
+    "plat": [
+      [
+        130,
+        370,
+        150
+      ],
+      [
+        620,
+        370,
+        150
+      ]
+    ],
+    "fav": [
+      "card",
+      "dice",
+      "coin",
+      "bouncer",
+      "orb",
+      "sine"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "blackhole"
+    ],
+    "bg": "img/maps/casino.jpg"
+  },
+  {
+    "id": "ice",
+    "name": "Bão Tuyết Đỉnh Băng",
+    "c": [
+      "#082f49",
+      "#0e7490"
+    ],
+    "acc": "#a5f3fc",
+    "fl": "#155e75",
+    "plat": [
+      [
+        250,
+        340,
+        140
+      ],
+      [
+        520,
+        280,
+        120
+      ]
+    ],
+    "fav": [
+      "icicle",
+      "frost",
+      "freeze",
+      "stalac",
+      "rain",
+      "meteor"
+    ],
+    "no": [
+      "coin",
+      "dice",
+      "card",
+      "bomb"
+    ],
+    "bg": "img/maps/ice.jpg"
+  },
+  {
+    "id": "void",
+    "name": "Hố Đen Kỳ Dị",
+    "c": [
+      "#0b0220",
+      "#2e1065"
+    ],
+    "acc": "#c084fc",
+    "fl": "#1e1b4b",
+    "plat": [
+      [
+        110,
+        350,
+        120
+      ],
+      [
+        670,
+        350,
+        120
+      ],
+      [
+        390,
+        250,
+        120
+      ]
+    ],
+    "fav": [
+      "blackhole",
+      "portal",
+      "phantom",
+      "gravity",
+      "nova",
+      "accel",
+      "sniper"
+    ],
+    "no": [
+      "boulder",
+      "roller",
+      "stalac",
+      "spike",
+      "frost"
+    ],
+    "bg": "img/maps/void.jpg"
+  },
+  {
+    "id": "woods",
+    "name": "Rừng Tinh Linh",
+    "c": [
+      "#06101f",
+      "#142a3a"
+    ],
+    "acc": "#2dd4bf",
+    "fl": "#0b1f24",
+    "plat": [
+      [
+        385,
+        330,
+        130
+      ]
+    ],
+    "pads": [
+      [
+        40,
+        395,
+        90
+      ],
+      [
+        770,
+        395,
+        90
+      ]
+    ],
+    "bg": "img/maps/woods.jpg",
+    "fav": [
+      "homing",
+      "phantom",
+      "orb",
+      "sine",
+      "splitter",
+      "venom",
+      "boomerang"
+    ],
+    "no": [
+      "boulder",
+      "freeze",
+      "blackhole"
+    ]
+  },
+  {
+    "id": "cityz",
+    "name": "Thành Phố Z",
+    "c": [
+      "#2a0d08",
+      "#5a1f0c"
+    ],
+    "acc": "#f97316",
+    "fl": "#1c1917",
+    "plat": [],
+    "bg": "img/maps/cityz.jpg",
+    "fav": [
+      "meteor",
+      "bomb",
+      "boulder",
+      "roller",
+      "high",
+      "mine",
+      "sniper",
+      "nova",
+      "accel"
+    ],
+    "no": [
+      "frost",
+      "icicle",
+      "freeze"
+    ]
+  },
+  {
+    "id": "bamboo",
+    "name": "Mặc Trúc Lâm",
+    "c": [
+      "#d9d2bf",
+      "#a8a08c"
+    ],
+    "acc": "#7f1d1d",
+    "fl": "#292524",
+    "plat": [
+      [
+        110,
+        385,
+        120
+      ],
+      [
+        390,
+        315,
+        120
+      ],
+      [
+        670,
+        385,
+        120
+      ]
+    ],
+    "bg": "img/maps/bamboo.jpg",
+    "fav": [
+      "boomerang",
+      "sine",
+      "rain",
+      "sniper",
+      "high",
+      "splitter",
+      "stalac",
+      "accel"
+    ],
+    "no": [
+      "blackhole",
+      "portal",
+      "chain"
+    ]
+  },
+  {
+    "id": "castle",
+    "name": "Lâu Đài Huyết Nguyệt",
+    "c": [
+      "#1a0508",
+      "#3b0a14"
+    ],
+    "acc": "#dc2626",
+    "fl": "#1f1f24",
+    "plat": [
+      [
+        120,
+        370,
+        130
+      ],
+      [
+        690,
+        370,
+        130
+      ],
+      [
+        405,
+        290,
+        140
+      ]
+    ],
+    "bg": "img/maps/castle.png",
+    "fav": [
+      "homing",
+      "expanding",
+      "phantom",
+      "boomerang",
+      "burst",
+      "bolt"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "blackhole",
+      "boulder"
+    ]
+  },
+  {
+    "id": "deep",
+    "name": "Vô Quang Hải Vực",
+    "c": [
+      "#020617",
+      "#0b1230"
+    ],
+    "acc": "#a78bfa",
+    "fl": "#14172b",
+    "plat": [
+      [
+        250,
+        350,
+        140
+      ],
+      [
+        560,
+        300,
+        140
+      ]
+    ],
+    "bg": "img/maps/deep.png",
+    "fav": [
+      "blackhole",
+      "gravity",
+      "sine",
+      "venom",
+      "orb",
+      "phantom"
+    ],
+    "no": [
+      "meteor",
+      "bolt",
+      "bomb",
+      "roller"
+    ]
+  },
+  {
+    "id": "dragon",
+    "name": "Long Chủng",
+    "c": [
+      "#1c0f05",
+      "#3f2410"
+    ],
+    "acc": "#f59e0b",
+    "fl": "#2a1a0e",
+    "plat": [
+      [
+        130,
+        380,
+        140
+      ],
+      [
+        660,
+        380,
+        140
+      ]
+    ],
+    "bg": "img/maps/dragon.png",
+    "fav": [
+      "meteor",
+      "bomb",
+      "burst",
+      "nova",
+      "boulder",
+      "expanding"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle",
+      "sine"
+    ]
+  },
+  {
+    "id": "bonglai",
+    "name": "Bồng Lai Tiên Đảo",
+    "c": [
+      "#a7f3d0",
+      "#e0f2fe"
+    ],
+    "acc": "#fde68a",
+    "fl": "#64748b",
+    "plat": [
+      [
+        200,
+        380,
+        160
+      ],
+      [
+        700,
+        380,
+        160
+      ]
+    ],
+    "bg": "img/maps/bonglai.png",
+    "fav": [
+      "orb",
+      "sine",
+      "homing",
+      "laser"
+    ],
+    "no": [
+      "blackhole",
+      "frost",
+      "freeze"
+    ]
+  },
+  {
+    "id": "circus",
+    "name": "Rạp Xiếc Ma Quái",
+    "c": [
+      "#1e1b2e",
+      "#3b0a14"
+    ],
+    "acc": "#84cc16",
+    "fl": "#3f2a1a",
+    "plat": [
+      [
+        260,
+        360,
+        120
+      ],
+      [
+        640,
+        360,
+        120
+      ]
+    ],
+    "bg": "img/maps/circus.png",
+    "fav": [
+      "bomb",
+      "bouncer",
+      "roller",
+      "boomerang",
+      "orb"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "blackhole"
+    ]
+  },
+  {
+    "id": "desert",
+    "name": "Sa Mạc Bí Ẩn",
+    "c": [
+      "#7c2d12",
+      "#f59e0b"
+    ],
+    "acc": "#22d3ee",
+    "fl": "#a16207",
+    "plat": [
+      [
+        180,
+        370,
+        150
+      ],
+      [
+        690,
+        370,
+        150
+      ]
+    ],
+    "bg": "img/maps/desert.png",
+    "fav": [
+      "sine",
+      "accel",
+      "burst",
+      "homing",
+      "expanding"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle"
+    ]
+  },
+  {
+    "id": "poison",
+    "name": "Vạn Độc Cốc",
+    "c": [
+      "#0b1a12",
+      "#1f2d24"
+    ],
+    "acc": "#84cc16",
+    "fl": "#2a2418",
+    "plat": [
+      [
+        250,
+        370,
+        140
+      ],
+      [
+        640,
+        370,
+        140
+      ]
+    ],
+    "bg": "img/maps/poison.png",
+    "fav": [
+      "orb",
+      "sine",
+      "homing",
+      "venom",
+      "splitter",
+      "burst"
+    ],
+    "no": [
+      "blackhole",
+      "frost",
+      "freeze",
+      "icicle"
+    ]
+  },
+  {
+    "id": "abyss",
+    "name": "Quy Khư Chi Hải",
+    "c": [
+      "#020a14",
+      "#0c2233"
+    ],
+    "acc": "#22d3ee",
+    "fl": "#0f2a3a",
+    "plat": [
+      [
+        260,
+        370,
+        150
+      ],
+      [
+        640,
+        370,
+        150
+      ]
+    ],
+    "bg": "img/maps/abyss.png",
+    "fav": [
+      "orb",
+      "sine",
+      "homing",
+      "splitter",
+      "gravity",
+      "phantom"
+    ],
+    "no": [
+      "meteor",
+      "bomb",
+      "frost",
+      "icicle",
+      "boulder"
+    ]
+  },
+  {
+    "id": "nest",
+    "name": "Trùng Sào",
+    "c": [
+      "#1a0d0a",
+      "#3b1a12"
+    ],
+    "acc": "#fbbf24",
+    "fl": "#2a140c",
+    "plat": [
+      [
+        260,
+        370,
+        150
+      ],
+      [
+        640,
+        370,
+        150
+      ]
+    ],
+    "bg": "img/maps/nest.png",
+    "fav": [
+      "homing",
+      "expanding",
+      "phantom",
+      "splitter",
+      "venom",
+      "sine"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle",
+      "blackhole"
+    ]
+  },
+  {
+    "id": "hacchuong",
+    "name": "Hắc Chướng Cổ Cốc",
+    "c": [
+      "#0f0a1a",
+      "#241a33"
+    ],
+    "acc": "#a78bfa",
+    "fl": "#1f1a2a",
+    "plat": [
+      [
+        260,
+        370,
+        150
+      ],
+      [
+        640,
+        370,
+        150
+      ]
+    ],
+    "bg": "img/maps/hacchuong.jpg",
+    "fav": [
+      "venom",
+      "orb",
+      "sine",
+      "homing",
+      "phantom",
+      "splitter"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle",
+      "blackhole"
+    ]
+  },
+  {
+    "id": "thoikhong",
+    "name": "Vết Nứt Thời Không",
+    "c": [
+      "#0b1030",
+      "#2a1d4f"
+    ],
+    "acc": "#a78bfa",
+    "fl": "#1f2a44",
+    "plat": [
+      [
+        260,
+        370,
+        150
+      ],
+      [
+        640,
+        370,
+        150
+      ]
+    ],
+    "bg": "img/maps/thoikhong.jpg",
+    "gy": 585,
+    "fav": [
+      "orb",
+      "sine",
+      "homing",
+      "phantom",
+      "boomerang",
+      "gravity",
+      "accel",
+      "splitter"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle"
+    ]
+  },
+  {
+    "id": "tinhha",
+    "name": "Rìa Tinh Hà",
+    "c": [
+      "#05030f",
+      "#1a1830"
+    ],
+    "acc": "#a5b4fc",
+    "fl": "#1b1a2e",
+    "plat": [
+      [
+        270,
+        370,
+        150
+      ],
+      [
+        630,
+        370,
+        150
+      ]
+    ],
+    "bg": "img/maps/tinhha.jpg",
+    "gy": 575,
+    "fav": [
+      "gravity",
+      "nova",
+      "blackhole",
+      "phantom",
+      "orb",
+      "sniper",
+      "boomerang",
+      "accel"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle"
+    ]
+  },
+  {
+    "id": "hacthienvuc",
+    "name": "Hắc Thiên Vực",
+    "c": [
+      "#07040d",
+      "#1d1428"
+    ],
+    "acc": "#c4b5fd",
+    "fl": "#1b1626",
+    "plat": [
+      [
+        270,
+        370,
+        150
+      ],
+      [
+        630,
+        370,
+        150
+      ]
+    ],
+    "bg": "img/maps/hacthienvuc.jpg",
+    "gy": 560,
+    "fav": [
+      "meteor",
+      "bolt",
+      "nova",
+      "expanding",
+      "burst",
+      "bomb",
+      "homing",
+      "phantom"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle"
+    ]
+  },
+  {
+    "id": "laudaide",
+    "name": "Lâu Đài Đế Vương",
+    "c": [
+      "#0d0a14",
+      "#2a2038"
+    ],
+    "acc": "#fbbf24",
+    "fl": "#1c1822",
+    "plat": [
+      [
+        140,
+        405,
+        120
+      ],
+      [
+        640,
+        405,
+        120
+      ]
+    ],
+    "bg": "img/maps/laudaide.jpg",
+    "gy": 700,
+    "fav": [
+      "bolt",
+      "nova",
+      "expanding",
+      "homing",
+      "burst",
+      "boomerang",
+      "sniper",
+      "phantom"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle"
+    ]
+  },
+  {
+    "id": "phucma",
+    "name": "Phục Ma Ngự Trù Tử",
+    "c": [
+      "#1a0610",
+      "#3b1020"
+    ],
+    "acc": "#fca5a5",
+    "fl": "#1c1a22",
+    "plat": [],
+    "bg": "img/maps/phucma.jpg",
+    "gy": 655,
+    "fav": [
+      "venom",
+      "orb",
+      "sine",
+      "homing",
+      "phantom",
+      "splitter",
+      "burst"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle"
+    ]
+  },
+  {
+    "id": "nguyetquang",
+    "name": "Nguyệt Quang Giáo Đường",
+    "c": [
+      "#050b1f",
+      "#0d1b4a"
+    ],
+    "acc": "#60a5fa",
+    "fl": "#0b1633",
+    "plat": [
+      [
+        150,
+        370,
+        140
+      ],
+      [
+        610,
+        370,
+        140
+      ]
+    ],
+    "bg": "img/maps/nguyetquang.jpg",
+    "gy": 570,
+    "fav": [
+      "orb",
+      "sine",
+      "homing",
+      "phantom",
+      "nova",
+      "boomerang",
+      "laser"
+    ],
+    "no": [
+      "boulder",
+      "roller",
+      "mine"
+    ]
+  },
+  {
+    "id": "caythegioi",
+    "name": "Cây Thế Giới",
+    "c": [
+      "#0c2a4a",
+      "#3b2a5a"
+    ],
+    "acc": "#4ade80",
+    "fl": "#3a2a14",
+    "plat": [
+      [
+        130,
+        380,
+        140
+      ],
+      [
+        650,
+        380,
+        140
+      ],
+      [
+        390,
+        300,
+        130
+      ]
+    ],
+    "bg": "img/maps/caythegioi.jpg",
+    "gy": 585,
+    "fav": [
+      "homing",
+      "splitter",
+      "venom",
+      "sine",
+      "orb",
+      "rain",
+      "boomerang"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "blackhole"
+    ]
+  },
+  {
+    "id": "toantri",
+    "name": "Toàn Tri Thư Viện",
+    "c": [
+      "#1a1006",
+      "#3b2a10"
+    ],
+    "acc": "#fbbf24",
+    "fl": "#3a2410",
+    "plat": [
+      [
+        200,
+        375,
+        140
+      ],
+      [
+        560,
+        375,
+        140
+      ]
+    ],
+    "bg": "img/maps/toantri.jpg",
+    "gy": 658,
+    "fav": [
+      "card",
+      "orb",
+      "sine",
+      "homing",
+      "boomerang",
+      "laser",
+      "phantom"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle",
+      "boulder"
+    ]
+  },
+  {
+    "id": "minhvuc",
+    "name": "Minh Vực",
+    "c": [
+      "#0b0820",
+      "#2a1d4f"
+    ],
+    "acc": "#a78bfa",
+    "fl": "#14102a",
+    "plat": [
+      [
+        150,
+        370,
+        140
+      ],
+      [
+        610,
+        370,
+        140
+      ]
+    ],
+    "bg": "img/maps/minhvuc.jpg",
+    "gy": 690,
+    "fav": [
+      "bolt",
+      "nova",
+      "homing",
+      "phantom",
+      "orb",
+      "sine",
+      "expanding",
+      "gravity"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle"
+    ]
+  },
+  {
+    "id": "dalau",
+    "name": "Dạ Lâu",
+    "c": [
+      "#08080c",
+      "#2a2a33"
+    ],
+    "acc": "#e5e7eb",
+    "fl": "#1c1c20",
+    "plat": [
+      [
+        200,
+        375,
+        140
+      ],
+      [
+        560,
+        375,
+        140
+      ]
+    ],
+    "bg": "img/maps/dalau.jpg",
+    "gy": 680,
+    "fav": [
+      "boomerang",
+      "sniper",
+      "laser",
+      "sine",
+      "high",
+      "rain",
+      "phantom",
+      "splitter"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle"
+    ]
+  },
+  {
+    "id": "thanvan",
+    "name": "Thần Vẫn Chi Địa",
+    "c": [
+      "#1a0d14",
+      "#3b1a1a"
+    ],
+    "acc": "#fca5a5",
+    "fl": "#1c1a22",
+    "plat": [
+      [
+        390,
+        365,
+        120
+      ]
+    ],
+    "bg": "img/maps/thanvan.jpg",
+    "gy": 650,
+    "fav": [
+      "meteor",
+      "bomb",
+      "boulder",
+      "burst",
+      "nova",
+      "expanding",
+      "roller",
+      "homing"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle"
+    ]
+  }
+]
