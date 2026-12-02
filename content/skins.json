@@ -2831,5 +2831,50 @@
     22
    ]
   }
+ },
+ {
+  "id": "adam",
+  "name": "Heo Adam",
+  "price": 3200,
+  "img": "img/skins/adam.png",
+  "fx": "adam",
+  "anim": {
+   "idle": [
+    1,
+    2,
+    3,
+    2
+   ],
+   "run": [
+    4,
+    5,
+    6,
+    5
+   ],
+   "jump": [
+    6
+   ],
+   "apex": [
+    5
+   ],
+   "fall": [
+    21
+   ],
+   "land": [
+    4
+   ],
+   "crouch": [
+    20
+   ],
+   "dash": [
+    14
+   ],
+   "hurt": [
+    22
+   ],
+   "stun": [
+    23
+   ]
+  }
  }
 ]
