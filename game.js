@@ -1665,7 +1665,7 @@ function handleZero(){
   for(const k of Object.keys(P)){if(k.startsWith('lo_'))delete P[k]}
   P.immP={};delete P.clownT;
   for(const k in (P.exp||{}))P[k]=false;P.exp={};
-  P.skills=P.skills.filter(x=>x==='dash'||x==='blast');syncSkills();P.arm=null;if(hadSand)G.sand={t:8,a:0};P.sky=false;P.mom=0;
+  P.skills=P.skills.filter(x=>x==='dash'||x==='blast');syncSkills();P.arm=null;if(hadSand)G.sandW={t:8,a:0};P.sky=false;P.mom=0;
   G.hp=150;P.inv=2.5;G.flash=.5;P.regenOn=false;
   popText('🔥 Trùng Sinh! +150 HP (mất hiệu ứng lõi)',P.x,P.y-90,'#fbbf24');banner('🔥 NGHI THỨC TRÙNG SINH');beep(300,.5,.1,'sine');return}
  startRevive();
@@ -2883,7 +2883,7 @@ function startRun(){
  G.jesterSaved=null;G.jesterRule=null;G.sgLost=null;G.sgWrap=false;G.sgCr=[];
  /* Xóa mọi hiệu ứng lõi (lo_*) của lượt cũ để không kéo sang lượt mới */
  for(const k of Object.keys(P)){if(k.startsWith('lo_'))delete P[k]}
- P.immP={};delete P.clownT;delete P.windN;G.surviveRound=false;G.ktS=null;G.fxR=[];G.sand=null;G.abyss=null;G.abyssB=null;G.bdTrail=[];G.vTrail=[];G.echo=[];G.clone=null;G.anchor=null;G.cyc=null;G.thd=null;G.bolts=[];G.lastPend=null;G.pickN=1;
+ P.immP={};delete P.clownT;delete P.windN;G.surviveRound=false;G.ktS=null;G.fxR=[];G.sandW=null;G.abyss=null;G.abyssB=null;G.bdTrail=[];G.vTrail=[];G.echo=[];G.clone=null;G.anchor=null;G.cyc=null;G.thd=null;G.bolts=[];G.lastPend=null;G.pickN=1;
  delete P.arm;delete P.sky;delete P.airJ;delete P.mom;delete P.bdT;delete P.stepA;delete P.toughUsed;delete P.regenOn;delete P.postDash;delete P.wasCr;delete P.lowBoost;delete P.lastAir;delete P.wasG;
  P.skSlot={};SKBAR_KEY=null;
  Object.assign(P,{quick:false,wings:false,inf:false,lamp:false,delay:false,exp:{},tiny:false,smart:false,invest:false,sixth:false,skCD:{},pact:false,regen:false,regenT:0,hpCap:0,sprintT:0,ghostT:0,x:450,y:FLOOR,vx:0,vy:0,face:1,cr:false,gnd:true,jumps:1,maxJ:1,dash:0,dashCD:0,hasDash:false,skills:[],blastCD:0,inv:1,frozen:0,slow:0,poison:[],pt:0,scale:1,shrinks:0,speedM:1,speedRound:1,jumpM:1,shield:0,dot:false,walk:0,fat:false,charge:false,chargeT:0,decoy:false,decoyUsed:false,absorb:false,dodge:0});
@@ -2897,7 +2897,7 @@ function setupRound(){
  if(P.bhStore>0){const n=P.bhStore*2;G.hp=P.hpCap?Math.min(P.hpCap,G.hp+n):G.hp+n;popText('🔖 Bách Hào Ấn hoàn '+n+' máu',P.x,P.y-110,'#fbbf24');P.bhStore=0}
  P.buoyUsed=false;if(P.lo_beg&&!G.rsDo){coinGain(10);popText('🪙 +10 xu',P.x,P.y-125,'#fde047')}
  if(!G.rsDo)G.lastPend=JSON.parse(JSON.stringify(pd));
- P.windN=0;G.vTrail=[];G.echo=[];G.clone=null;G.anchor=null;G.cyc=null;G.thd=null;G.bolts=[];P.chStart=null;P.vjT=0;G.sand=null;G.abyss=null;G.abyssB=null;P.furyT=0;P.stillT=0;P.adaptSeen={};P.willUsed=false;P.willT=0;G.gambleM=1;G.slowT=0;G.tempoPend=false;G.bdTrail=[];
+ P.windN=0;G.vTrail=[];G.echo=[];G.clone=null;G.anchor=null;G.cyc=null;G.thd=null;G.bolts=[];P.chStart=null;P.vjT=0;G.sandW=null;G.abyss=null;G.abyssB=null;P.furyT=0;P.stillT=0;P.adaptSeen={};P.willUsed=false;P.willT=0;G.gambleM=1;G.slowT=0;G.tempoPend=false;G.bdTrail=[];
  if(P.lo_gamble&&!G.rsDo){if(Math.random()<.5){G.gambleM=1.25;popText('🎲 Canh Bạc: +25% sát thương!',P.x,P.y-110,'#fde047')}else{G.hp=Math.max(1,G.hp-3);popText('🎲 Canh Bạc: -3 máu',P.x,P.y-110,'#ef4444')}}
 G.fxR=[];G.ktS=null;if(P.lo_clown)clownRoll();
  for(const k in P.exp){if(G.round>P.exp[k]){P[k]=false;delete P.exp[k]}}
@@ -3309,11 +3309,11 @@ function abyssTick(dt){
    G.fxR=G.fxR||[];G.fxR.push({x:B.x,y:B.y,r:130,t:0,c:'#a78bfa'});burstParts(B.x,B.y,'#a78bfa',30);burstParts(B.x,B.y,'#1e1b4b',16);G.shake=Math.max(G.shake||0,.7);beep(90,.4,.12,'sawtooth');
   }
  }
- const S=G.sand;
+ const S=G.sandW;
  if(S){
   S.t-=dt;S.a+=dt*7;const cx=P.x,cy=P.y-ph()/2;
   for(const q of G.bullets){if(q.dead||q.type==='heart')continue;if(Math.hypot(q.x-cx,q.y-cy)<125+(q.r||8)){if(q.hp){q.hp-=dt*6;if(q.hp<=0)q.dead=true}else q.dead=true}}
-  if(S.t<=0)G.sand=null;
+  if(S.t<=0)G.sandW=null;
  }
 }
 function newTick(dt){
@@ -3372,7 +3372,7 @@ function ktFxDraw(){
  if(G.bolts)for(const q of G.bolts){const u=1-q.t/.35;ctx.save();ctx.globalAlpha=u;ctx.strokeStyle='#e0f2fe';ctx.shadowColor='#7dd3fc';ctx.shadowBlur=22;ctx.lineWidth=5;ctx.beginPath();let x=q.x,y=0;ctx.moveTo(x,y);const seg=7;for(let i=1;i<=seg;i++){x=q.x+(i<seg?Math.sin(i*7.3+q.x)*22:0);y=q.y*i/seg;ctx.lineTo(x,y)}ctx.stroke();ctx.restore()}
  if(G.abyss){const A=G.abyss;ctx.save();ctx.translate(A.x,A.y);ctx.shadowColor='#7c3aed';ctx.shadowBlur=24;ctx.fillStyle='#0b0620';ctx.beginPath();ctx.arc(0,0,16+8*(1-A.t),0,7);ctx.fill();ctx.lineCap='round';for(let i=0;i<3;i++){ctx.strokeStyle='rgba(167,139,250,'+(.8-i*.2)+')';ctx.lineWidth=4-i;ctx.beginPath();ctx.arc(0,0,30+i*22,A.a+i*2,A.a+i*2+2.2);ctx.stroke()}ctx.restore()}
  if(G.abyssB){const B=G.abyssB;ctx.save();ctx.translate(B.x,B.y);ctx.shadowColor='#8b5cf6';ctx.shadowBlur=22;ctx.fillStyle='#0b0620';ctx.beginPath();ctx.arc(0,0,14,0,7);ctx.fill();ctx.strokeStyle='#a78bfa';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,18,B.a,B.a+4);ctx.stroke();ctx.restore()}
- if(G.sand){const S=G.sand,cx=P.x,cy=P.y-ph()/2;ctx.save();ctx.translate(cx,cy);ctx.lineCap='round';ctx.shadowColor='#f59e0b';ctx.shadowBlur=14;for(let i=0;i<4;i++){ctx.strokeStyle='rgba(251,191,36,'+(.7-i*.12)+')';ctx.lineWidth=5-i;ctx.beginPath();ctx.arc(0,0,50+i*20,S.a*(i%2?-1:1)+i*1.7,S.a*(i%2?-1:1)+i*1.7+2.3);ctx.stroke()}ctx.restore()}
+ if(G.sandW){const S=G.sandW,cx=P.x,cy=P.y-ph()/2;ctx.save();ctx.translate(cx,cy);ctx.lineCap='round';ctx.shadowColor='#f59e0b';ctx.shadowBlur=14;for(let i=0;i<4;i++){ctx.strokeStyle='rgba(251,191,36,'+(.7-i*.12)+')';ctx.lineWidth=5-i;ctx.beginPath();ctx.arc(0,0,50+i*20,S.a*(i%2?-1:1)+i*1.7,S.a*(i%2?-1:1)+i*1.7+2.3);ctx.stroke()}ctx.restore()}
  if(P.furyT>0){ctx.save();ctx.globalAlpha=.35+.25*Math.sin(performance.now()/90);ctx.strokeStyle='#ef4444';ctx.lineWidth=5;ctx.shadowColor='#ef4444';ctx.shadowBlur=18;ctx.beginPath();ctx.arc(P.x,P.y-ph()/2,ph()/2+10,0,7);ctx.stroke();ctx.restore()}
  for(const p of G.vTrail||[]){ctx.save();ctx.globalAlpha=Math.min(1,p.t/.6)*.7;ctx.fillStyle='#c4b5fd';ctx.shadowColor='#a78bfa';ctx.shadowBlur=12;ctx.beginPath();ctx.ellipse(p.x,p.y,10,22,0,0,7);ctx.fill();ctx.restore()}
  for(const e of G.echo||[]){ctx.save();ctx.globalAlpha=.25+.45*e.t;ctx.fillStyle='#818cf8';ctx.shadowColor='#6366f1';ctx.shadowBlur=14;ctx.beginPath();ctx.ellipse(e.x,e.y-ph()/2,13,ph()/2,0,0,7);ctx.fill();ctx.restore()}
