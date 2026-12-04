@@ -1,0 +1,247 @@
+{
+  "lab": {
+    "n": "Lõi Trí Tuệ Quá Tải",
+    "c": "#22d3ee",
+    "e": "🧠",
+    "pool": [],
+    "ai": "overload"
+  },
+  "temple": {
+    "n": "Thiên Kiếp Thượng Nhân",
+    "c": "#fbbf24",
+    "e": "⚡",
+    "pool": [],
+    "ai": "thunder",
+    "img": "img/bosses/temple.png",
+    "fw": 192
+  },
+  "dungeon": {
+    "n": "Thất Diện Quỷ Vương",
+    "c": "#b91c1c",
+    "e": "👹",
+    "pool": [],
+    "ai": "sins",
+    "img": "img/bosses/dungeon.png",
+    "fw": 192
+  },
+  "space": {
+    "n": "Sinh Vật 000",
+    "c": "#4ade80",
+    "e": "👽",
+    "pool": [],
+    "ai": "sv0",
+    "img": "img/bosses/space.png",
+    "fw": 192
+  },
+  "casino": {
+    "n": "Nhà Cái Bóng Đêm",
+    "c": "#fbbf24",
+    "e": "🎩",
+    "pool": [],
+    "ai": "casino",
+    "img": "img/bosses/casino.png"
+  },
+  "ice": {
+    "n": "Tuyết Nữ",
+    "c": "#a5f3fc",
+    "e": "❄️",
+    "pool": [],
+    "ai": "yuki",
+    "img": "img/bosses/ice.png",
+    "fw": 192
+  },
+  "void": {
+    "n": "Thực Thể Dị Dạng",
+    "c": "#a855f7",
+    "e": "🌀",
+    "ai": "void",
+    "pool": [],
+    "img": "img/bosses/void.png",
+    "fw": 192
+  },
+  "bamboo": {
+    "n": "Truy Phong Đao Khách",
+    "c": "#b91c1c",
+    "e": "🗡️",
+    "pool": [],
+    "ai": "blade",
+    "img": "img/bosses/bamboo.png",
+    "fw": 192
+  },
+  "woods": {
+    "n": "Tinh Linh Vương",
+    "c": "#2dd4bf",
+    "e": "🦌",
+    "pool": [],
+    "ai": "spirit",
+    "img": "img/bosses/woods.png",
+    "fw": 192
+  },
+  "cityz": {
+    "n": "Nữ Hoàng Sào Zombie",
+    "c": "#84cc16",
+    "e": "🧟",
+    "pool": [],
+    "ai": "zombie",
+    "img": "img/bosses/cityz.png"
+  },
+  "minimal": {
+    "n": "Khối Lập Phương Vô Định",
+    "c": "#e5e7eb",
+    "e": "🧊",
+    "ai": "cube",
+    "pool": [],
+    "img": "img/bosses/minimal.png"
+  },
+  "deep": {
+    "n": "Cthulhu",
+    "c": "#14b8a6",
+    "e": "🐙",
+    "pool": [],
+    "ai": "cthulhu",
+    "img": "img/bosses/cthulhu.png",
+    "fw": 192
+  },
+  "castle": {
+    "n": "Bá Tước Huyết Nguyệt",
+    "c": "#dc2626",
+    "e": "🧛",
+    "pool": [],
+    "ai": "vampire",
+    "img": "img/bosses/vampire.png",
+    "fw": 192
+  },
+  "dragon": {
+    "n": "Cự Long Cổ Đại",
+    "c": "#f59e0b",
+    "e": "🐉",
+    "pool": [],
+    "ai": "dragon",
+    "img": "img/bosses/dragon.png",
+    "fw": 192
+  },
+  "bonglai": {
+    "n": "Bồng Lai Kiếm Tiên",
+    "c": "#8b5cf6",
+    "e": "⚔️",
+    "pool": [],
+    "ai": "sword",
+    "img": "img/bosses/bonglai.png",
+    "fw": 192
+  },
+  "desert": {
+    "n": "Pharaoh Cổ Đại",
+    "c": "#f59e0b",
+    "e": "🏺",
+    "pool": [],
+    "ai": "pharaoh",
+    "img": "img/bosses/desert.png",
+    "fw": 192
+  },
+  "circus": {
+    "n": "Hề Ma Quái",
+    "c": "#dc2626",
+    "e": "🃏",
+    "pool": [],
+    "ai": "jester",
+    "img": "img/bosses/jester.png"
+  },
+  "poison": {
+    "n": "Ngũ Độc Lão Nhân",
+    "c": "#65a30d",
+    "e": "☠️",
+    "pool": [],
+    "ai": "ngu",
+    "img": "img/bosses/ngu.png"
+  },
+  "abyss": {
+    "n": "Huyền Vũ",
+    "c": "#22d3ee",
+    "e": "🐢",
+    "pool": [],
+    "ai": "tortoise",
+    "img": "img/bosses/abyss.png",
+    "fw": 192
+  },
+  "nest": {
+    "n": "Trùng Vương",
+    "c": "#f59e0b",
+    "e": "🐛",
+    "pool": [],
+    "ai": "bugking",
+    "img": "img/bosses/nest.png",
+    "fw": 256
+  },
+  "hacchuong": {
+    "n": "Vạn Ngã Thi Vương",
+    "c": "#dc2626",
+    "e": "🧟‍♂️",
+    "pool": [],
+    "ai": "vanngathi",
+    "img": "img/bosses/vanngathi.png",
+    "fw": 128
+  },
+  "phucma": {
+    "n": "Nguyền Vương",
+    "c": "#f97316",
+    "e": "🔥",
+    "pool": [],
+    "ai": "nguyenvuong",
+    "img": "img/bosses/nguyenvuong.png",
+    "fw": 256
+  },
+  "laudaide": {
+    "n": "Thánh Huyết Kỵ Sĩ",
+    "c": "#dc2626",
+    "e": "🩸",
+    "pool": [],
+    "ai": "huyetky",
+    "img": "img/bosses/huyetky.png",
+    "fw": 320
+  },
+  "hacthienvuc": {
+    "n": "Hiểm Họa Ô Nha",
+    "c": "#7c3aed",
+    "e": "🐦‍⬛",
+    "pool": [],
+    "ai": "onha",
+    "img": "img/bosses/onha.png",
+    "fw": 320
+  },
+  "thoikhong": {
+    "n": "Sứ Giả Khe Nứt",
+    "c": "#a78bfa",
+    "e": "⏳",
+    "pool": [],
+    "ai": "sugia",
+    "img": "img/bosses/sugia.png",
+    "fw": 360
+  },
+  "tinhha": {
+    "n": "Hỗn Độn Chi Thạch",
+    "c": "#a855f7",
+    "e": "🌌",
+    "pool": [],
+    "ai": "hondon",
+    "img": "img/bosses/hondon.png",
+    "fw": 288
+  },
+  "thanvan": {
+    "n": "Tàn Thần",
+    "c": "#fbbf24",
+    "e": "⚒️",
+    "pool": [],
+    "ai": "tanthan",
+    "img": "img/bosses/tanthan.png",
+    "fw": 288
+  },
+  "toantri": {
+    "n": "Kẻ Đói Khát Tri Thức",
+    "c": "#a78bfa",
+    "e": "📖",
+    "pool": [],
+    "ai": "kdtt",
+    "img": "img/bosses/tridoi.png",
+    "fw": 384
+  }
+}

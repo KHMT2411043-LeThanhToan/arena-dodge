@@ -1862,7 +1862,6 @@ function handleZero(){
   P.skills=P.skills.filter(x=>x==='dash'||x==='blast');syncSkills();P.arm=null;if(hadSand)G.sandW={t:8,a:0};P.sky=false;P.mom=0;
   G.hp=150;P.inv=2.5;G.flash=.5;P.regenOn=false;
   popText('🔥 Trùng Sinh! +150 HP (mất hiệu ứng lõi)',P.x,P.y-90,'#fbbf24');banner('🔥 NGHI THỨC TRÙNG SINH');beep(300,.5,.1,'sine');return}
- if(mpDeath())return;
  startRevive();
 }
 
@@ -2046,7 +2045,7 @@ function step(dt){
 function step0(dt){
  {const was=G.timeStop>0;G.timeStop=Math.max(0,(G.timeStop||0)-dt);if(was&&G.timeStop<=0&&G.tempoPend){G.tempoPend=false;G.slowT=3;popText('⏳ Nhịp Chậm: đạn chậm 20%',P.x,P.y-90,'#93c5fd')}G.slowT=Math.max(0,(G.slowT||0)-dt)}
  G.t+=dt;G.timeLeft-=dt;
- if(G.timeLeft<=0&&G.boss&&G.boss.fight&&!G.boss.dead){G.timeLeft=0;if(!G.boss.enr){G.boss.enr=true;banner('🔥 BOSS NỔI GIẬN!')}}else if(G.timeLeft<=0){G.timeLeft=0;if(G.boss&&!G.boss.dead)bossWin();if(G.jack&&G.jack.left>0){G.jack.left--;if(G.jack.left===0){const w=G.jack.pool*2;SHOP.coins+=w;saveShop();updateCoinUI();banner('🎰 Nổ hũ: +'+w+' xu');G.jack=null}}if(G.betPrev!==undefined){const back=G.betPrev;G.betPrev=undefined;gainHP(back);banner('🎲 Đánh cược thắng: hoàn trả máu')}if(G.challengeRound){G.challengeRound=false;gainHP(10);banner('🏆 Thử thách thành công: +10 HP')}roundWinHook();mpWin();return openBonus()}
+ if(G.timeLeft<=0&&G.boss&&G.boss.fight&&!G.boss.dead){G.timeLeft=0;if(!G.boss.enr){G.boss.enr=true;banner('🔥 BOSS NỔI GIẬN!')}}else if(G.timeLeft<=0){G.timeLeft=0;if(G.boss&&!G.boss.dead)bossWin();if(G.jack&&G.jack.left>0){G.jack.left--;if(G.jack.left===0){const w=G.jack.pool*2;SHOP.coins+=w;saveShop();updateCoinUI();banner('🎰 Nổ hũ: +'+w+' xu');G.jack=null}}if(G.betPrev!==undefined){const back=G.betPrev;G.betPrev=undefined;gainHP(back);banner('🎲 Đánh cược thắng: hoàn trả máu')}if(G.challengeRound){G.challengeRound=false;gainHP(10);banner('🏆 Thử thách thành công: +10 HP')}roundWinHook();return openBonus()}
  if(G.round>=5){G.stormCD-=dt;if(G.stormCD<=0){G.storm=4;G.stormCD=rnd(12,18);banner('⚠️ BÃO ĐẠN!')}}
  G.storm=Math.max(0,G.storm-dt);G.flash=Math.max(0,G.flash-dt);G.glitch=Math.max(0,(G.glitch||0)-dt);G.shake=Math.max(0,G.shake-dt);
  G.bannerT=Math.max(0,G.bannerT-dt);
@@ -3058,7 +3057,7 @@ function drawPlayer(){
 function drawHUD(){
  $('hp').textContent=Math.ceil(G.hp);{const mx=Math.max(10,P.hpCap||300),unit=Math.max(10,Math.ceil(mx/30)),seg=Math.ceil(mx/unit),on=Math.ceil(G.hp/unit);$('hpbar').innerHTML=Array.from({length:seg},(_,i)=>`<i style="display:inline-block;width:6px;height:12px;margin-right:1px;border-radius:2px;background:${i<on?(G.hp/mx<.35?'#ef4444':'#22c55e'):'#374151'}"></i>`).join('')}$('rd').textContent=G.round;
  $('tm').textContent=G.timeLeft.toFixed(1);$('dm').textContent=dmgOf(G.round);
- $('mp').textContent=G.map.name+(MP.on?' · 👤 '+MP.ps[MP.cur].name:'');
+ $('mp').textContent=G.map.name;
  const s=[];if(G.boss&&!G.boss.dead)s.push('🔫 J: bắn boss');
  if(G.wh&&G.wh.k)s.push(WHN[G.wh.k]);if(G.gf&&G.gf.k)s.push(G.gf.k==='low'?'🪐 Trọng lực yếu':'🌀 Bị kéo');
  if(P.shield)s.push('🛡️x'+P.shield);if(P.poison.length)s.push('☠️x'+P.poison.length);
@@ -3084,7 +3083,6 @@ function startRun(){
  Object.assign(P,{quick:false,wings:false,inf:false,lamp:false,delay:false,exp:{},tiny:false,smart:false,invest:false,sixth:false,skCD:{},pact:false,regen:false,regenT:0,hpCap:0,sprintT:0,ghostT:0,x:450,y:FLOOR,vx:0,vy:0,face:1,cr:false,gnd:true,jumps:1,maxJ:1,dash:0,dashCD:0,hasDash:false,skills:[],blastCD:0,inv:1,frozen:0,slow:0,poison:[],pt:0,scale:1,shrinks:0,speedM:1,speedRound:1,jumpM:1,shield:0,dot:false,walk:0,fat:false,charge:false,chargeT:0,decoy:false,decoyUsed:false,absorb:false,dodge:0});
  Object.assign(G,{luckShield:0,jack:null,contrast:false,easyRound:false,upgradeDraw:false,bet2:null,dmgAdd:0,speedAdj:1,sizeAdj:1,betPrev:undefined,calmRound:false,nextB:null,nextType:null,timeStop:0,challengeRound:false,hp:30,round:1,bulletM:1,bulletSlowR:1,healPerQ:1,imm:{},corrects:0,storm:0,stormCD:0,parts:[],texts:[],bullets:[],banner:null,bannerT:0,mode:'playing',map:MAPS[0],envPool:null,breed:false,heartT:1.5,pend:{immune:{},slow:1,speed:1,env:null,breed:false}});
  Qstate.used=[];
- if(MP.skip)return;
  setupRound();
 }
 
@@ -3752,7 +3750,6 @@ function pickCard(b){
 }
 function finishPick(){
  $('m-buff').classList.add('hide');$('m-skill').classList.add('hide');
- if(mpFinish())return;
  G.round++;setupRound();
 }
 function openReplace(id){
@@ -8094,8 +8091,8 @@ $('tj').addEventListener('pointerdown',e=>{e.preventDefault();jumpPressed=true;K
 $('td').addEventListener('pointerdown',e=>{e.preventDefault();dashPressed=true});
 if('ontouchstart' in window)$('touch').classList.add('on');
 
-$('bStart').onclick=()=>{MP.on=false;startRun()};
-$('bRetry').onclick=()=>{MP.on?mpStart(MP.n):startRun()};
+$('bStart').onclick=()=>{startRun()};
+$('bRetry').onclick=()=>{startRun()};
 $('bMenu').onclick=()=>{G.mode='menu';hideAll();$('best').textContent=G.best;$('m-menu').classList.remove('hide')};
 
 /* ============ MENU SCENE ============ */
@@ -8371,90 +8368,6 @@ function loop(now){
    draw();
  }
  jumpPressed=false;dashPressed=false;
-}
-
-/* ============ NHIỀU NGƯỜI CHƠI (ĐỒNG ĐỘI LUÂN PHIÊN) ============
-   Mỗi người có trạng thái riêng (HP, lõi, kỹ năng, thẻ...). Mỗi vòng lần lượt từng người chơi cùng một map.
-   Đội QUA VÒNG nếu có ÍT NHẤT 1 người qua vòng. Người ngã giữa vòng được đồng đội kéo dậy ở vòng sau. */
-const MP={on:false,n:1,ps:[],cur:0,passed:false,skip:false,pending:false};
-const MPX=new Set(['map','boss','bullets','parts','texts','banner','bannerT','mode','round','best','t','rsKeep','envPool','blocks','timeLeft','shake','flash','glitch','curPool','rr']);
-function mpClone(v,seen){
- if(v===null||typeof v!=='object')return v;
- const pr=Object.getPrototypeOf(v);if(pr!==Object.prototype&&pr!==Array.prototype&&pr!==null)return v;
- if(seen.has(v))return seen.get(v);
- const o=Array.isArray(v)?[]:{};seen.set(v,o);for(const k in v)o[k]=mpClone(v[k],seen);return o;
-}
-function mpSnap(){
- const seen=new Map(),g={};
- for(const k of Object.keys(G)){if(!MPX.has(k))g[k]=mpClone(G[k],seen)}
- return {P:mpClone(P,seen),G:g};
-}
-function mpLoad(sn){
- const seen=new Map();
- for(const k of Object.keys(P))delete P[k];
- Object.assign(P,mpClone(sn.P,seen));
- for(const k of Object.keys(G)){if(!MPX.has(k)&&!(k in sn.G))delete G[k]}
- Object.assign(G,mpClone(sn.G,seen));
- K.l=K.r=K.d=K.u=false;
-}
-function mpStart(n){
- MP.on=true;MP.n=n;MP.ps=[];MP.cur=0;MP.passed=false;MP.pending=false;
- for(let i=0;i<n;i++){
-  MP.skip=true;try{startRun()}finally{MP.skip=false}
-  MP.ps.push({name:'Người '+(i+1),dead:false,won:false,snap:mpSnap()});
- }
- mpLoad(MP.ps[0].snap);G.round=1;G.rsKeep=false;
- hideAll();$('m-mp').classList.add('hide');
- setupRound();banner('👥 Đồng đội '+n+' người · Lượt: '+MP.ps[0].name);
-}
-function mpHp(i){const p=MP.ps[i];return Math.max(0,Math.round(i===MP.cur?G.hp:p.snap.G.hp))}
-function mpScreen(title,msg,btn,fn){
- hideAll();G.mode='mpwait';
- const el=$('m-mp');
- const rows=MP.ps.map((p,i)=>`<div style="display:flex;justify-content:space-between;gap:18px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.12)"><span>${i===MP.cur?'▶ ':''}${p.name}</span><span>${p.dead?'💀 Đã ngã':p.won?'✅ Qua vòng':'❤️ '+mpHp(i)}</span></div>`).join('');
- el.innerHTML=`<div class="menu"><div class="logo" style="font-size:26px">${title}</div><div class="sub" style="margin:8px 0">${msg}</div><div style="min-width:240px;text-align:left;font-size:14px;margin:10px 0">${rows}</div><div class="btns"><button class="btn big g" id="mpGo">${btn}</button></div></div>`;
- el.classList.remove('hide');
- $('mpGo').onclick=()=>{el.classList.add('hide');fn()};
-}
-function mpTurnStart(){setupRound();banner('👤 Lượt '+MP.ps[MP.cur].name+' · Vòng '+G.round)}
-function mpWin(){if(!MP.on)return;MP.passed=true;MP.ps[MP.cur].won=true;banner('✅ '+MP.ps[MP.cur].name+' qua vòng — cả đội qua vòng!')}
-function mpDeath(){
- if(!MP.on)return false;
- if(MP.pending)return true;
- const later=MP.cur<MP.n-1;
- if(!later&&!MP.passed)return false;           /* người cuối, chưa ai qua vòng → vẫn được hồi sinh bằng câu hỏi */
- MP.pending=true;MP.ps[MP.cur].dead=true;G.mode='mpwait';
- setTimeout(()=>{MP.pending=false;mpAdvance('💀 '+MP.ps[MP.cur].name+' đã ngã xuống!')},0);
- return true;
-}
-function mpFinish(){if(!MP.on)return false;MP.ps[MP.cur].snap=mpSnap();mpAdvance('');return true}
-function mpAdvance(msg){
- const me=MP.ps[MP.cur];me.snap=mpSnap();
- if(MP.cur<MP.n-1){                                   /* lượt người kế tiếp, cùng vòng + cùng map */
-  MP.cur++;const nx=MP.ps[MP.cur];mpLoad(nx.snap);G.rsKeep=true;
-  mpScreen('👤 Lượt của '+nx.name,(msg?msg+'<br>':'')+(MP.passed?'Đội đã qua vòng này — bạn chơi để tăng sức mạnh, ngã cũng không sao.':'Vòng '+G.round+' · '+G.map.name+(MP.ps.slice(0,MP.cur).every(p=>p.dead)?'<br>⚠️ Đồng đội đã ngã hết — hãy qua vòng cho cả đội!':'')),'▶ Bắt đầu',mpTurnStart);
-  return;
- }
- if(!MP.passed){gameOver('Cả đội đã ngã xuống!');return}
- /* qua vòng mới: kéo người ngã dậy với 50% máu trung bình của đồng đội còn sống (tối thiểu 20) */
- const alive=MP.ps.filter(p=>!p.dead),avg=alive.length?alive.reduce((a,p)=>a+Math.max(0,p.snap.G.hp),0)/alive.length:30;
- const rv=Math.max(20,Math.round(avg*.5)),back=[];
- G.round++;
- MP.ps.forEach(p=>{if(p.dead){p.dead=false;const c=p.snap.P.hpCap;p.snap.G.hp=c?Math.min(c,rv):rv;const q=p.snap.P;q.burn=0;q.poison=[];q.frozen=0;q.slow=0;q.para=0;q.root=0;q.mute=0;back.push(p.name)}p.won=false});
- MP.passed=false;MP.cur=0;mpLoad(MP.ps[0].snap);G.rsKeep=false;
- mpScreen('🏁 Qua vòng '+(G.round-1)+'!',(msg?msg+'<br>':'')+(back.length?'🤝 '+back.join(', ')+' được đồng đội kéo dậy ('+rv+' máu).<br>':'')+'Sang vòng '+G.round+' · lượt '+MP.ps[0].name,'▶ Vòng '+G.round,mpTurnStart);
-}
-{
- const el=document.createElement('div');el.id='m-mp';el.className='ov hide';document.body.appendChild(el);
- const b=document.createElement('button');b.className='btn';b.id='bMP';b.textContent='👥 Chơi đồng đội (2–4 người)';
- $('bStart').after(b);
- b.onclick=()=>{
-  const e=$('m-mp');
-  e.innerHTML='<div class="menu"><div class="logo" style="font-size:24px">👥 ĐỒNG ĐỘI</div><div class="sub" style="margin:8px 0;max-width:300px">Chơi luân phiên trên cùng thiết bị, mỗi người có máu, lõi, kỹ năng riêng. Chỉ cần 1 người qua vòng là cả đội qua vòng; người ngã sẽ được kéo dậy ở vòng sau. Cả đội ngã hết = thua.</div><div class="btns"><button class="btn big g" data-n="2">2 người</button><button class="btn big g" data-n="3">3 người</button><button class="btn big g" data-n="4">4 người</button><button class="btn o" id="mpX">Quay lại</button></div></div>';
-  e.classList.remove('hide');
-  e.querySelectorAll('[data-n]').forEach(x=>x.onclick=()=>{e.classList.add('hide');mpStart(+x.dataset.n)});
-  $('mpX').onclick=()=>e.classList.add('hide');
- };
 }
 loadShop();
 loadBest();
