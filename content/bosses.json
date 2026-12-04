@@ -225,5 +225,23 @@
     "ai": "hondon",
     "img": "img/bosses/hondon.png",
     "fw": 288
+  },
+  "thanvan": {
+    "n": "Tàn Thần",
+    "c": "#fbbf24",
+    "e": "⚒️",
+    "pool": [],
+    "ai": "tanthan",
+    "img": "img/bosses/tanthan.png",
+    "fw": 288
+  },
+  "toantri": {
+    "n": "Kẻ Đói Khát Tri Thức",
+    "c": "#a78bfa",
+    "e": "📖",
+    "pool": [],
+    "ai": "kdtt",
+    "img": "img/bosses/tridoi.png",
+    "fw": 384
   }
 }
