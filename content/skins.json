@@ -3156,5 +3156,101 @@
     22
    ]
   }
+ },
+ {
+  "id": "maomao",
+  "name": "Heo Maomao",
+  "price": 2500,
+  "img": "img/skins/maomao.png",
+  "anim": {
+   "idle": [
+    1,
+    2,
+    3,
+    2
+   ],
+   "run": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "jump": [
+    16
+   ],
+   "apex": [
+    17
+   ],
+   "fall": [
+    21
+   ],
+   "land": [
+    15
+   ],
+   "crouch": [
+    18,
+    19
+   ],
+   "dash": [
+    6
+   ],
+   "hurt": [
+    23
+   ],
+   "stun": [
+    24
+   ]
+  }
+ },
+ {
+  "id": "dungia",
+  "name": "Heo Dũng Giả",
+  "price": 3600,
+  "img": "img/skins/dungia.png",
+  "fx": "dungia",
+  "anim": {
+   "idle": [
+    1,
+    2,
+    3,
+    2
+   ],
+   "run": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "jump": [
+    15
+   ],
+   "apex": [
+    16
+   ],
+   "fall": [
+    17
+   ],
+   "land": [
+    14
+   ],
+   "crouch": [
+    23
+   ],
+   "dash": [
+    18
+   ],
+   "hurt": [
+    21
+   ],
+   "stun": [
+    24
+   ]
+  }
  }
 ]

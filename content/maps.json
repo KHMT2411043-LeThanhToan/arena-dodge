@@ -1199,5 +1199,125 @@
       "freeze",
       "icicle"
     ]
+  },
+  {
+    "id": "binhnguyen",
+    "name": "Bình Nguyên",
+    "c": [
+      "#1e6fd0",
+      "#9fd0f5"
+    ],
+    "acc": "#86efac",
+    "fl": "#2f5a24",
+    "plat": [
+      [
+        150,
+        380,
+        130
+      ],
+      [
+        620,
+        380,
+        130
+      ],
+      [
+        385,
+        300,
+        130
+      ]
+    ],
+    "bg": "img/maps/binhnguyen.jpg",
+    "gy": 650,
+    "fav": [
+      "orb",
+      "sine",
+      "homing",
+      "boomerang",
+      "splitter",
+      "rain",
+      "sniper",
+      "accel"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle",
+      "blackhole"
+    ]
+  },
+  {
+    "id": "diethe",
+    "name": "Diệt Thế Chi Cảnh",
+    "c": [
+      "#0b0220",
+      "#3b0a5a"
+    ],
+    "acc": "#c084fc",
+    "fl": "#1a1226",
+    "plat": [
+      [
+        110,
+        355,
+        130
+      ],
+      [
+        660,
+        355,
+        130
+      ]
+    ],
+    "bg": "img/maps/diethe.jpg",
+    "gy": 640,
+    "fav": [
+      "blackhole",
+      "gravity",
+      "meteor",
+      "nova",
+      "bolt",
+      "expanding",
+      "phantom",
+      "burst",
+      "homing"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle"
+    ]
+  },
+  {
+    "id": "vanlong",
+    "name": "Vạn Long Đỉnh",
+    "c": [
+      "#0a1020",
+      "#2a2f4a"
+    ],
+    "acc": "#7dd3fc",
+    "fl": "#25272e",
+    "plat": [
+      [
+        370,
+        350,
+        160
+      ]
+    ],
+    "bg": "img/maps/vanlong.jpg",
+    "gy": 630,
+    "fav": [
+      "meteor",
+      "bomb",
+      "boulder",
+      "chain",
+      "bolt",
+      "nova",
+      "burst",
+      "roller",
+      "expanding"
+    ],
+    "no": [
+      "frost",
+      "freeze",
+      "icicle"
+    ]
   }
 ]

@@ -243,5 +243,32 @@
     "ai": "kdtt",
     "img": "img/bosses/tridoi.png",
     "fw": 384
+  },
+  "nguyetquang": {
+    "n": "Imu",
+    "c": "#a855f7",
+    "e": "👁️",
+    "pool": [],
+    "ai": "imu",
+    "img": "img/bosses/imu.png",
+    "fw": 400
+  },
+  "dalau": {
+    "n": "Phiêu Nguyệt",
+    "c": "#94a3b8",
+    "e": "🌙",
+    "pool": [],
+    "ai": "pnguyet",
+    "img": "img/bosses/phieunguyet.png",
+    "fw": 400
+  },
+  "minhvuc": {
+    "n": "Tử Thần",
+    "c": "#8b5cf6",
+    "e": "💀",
+    "pool": [],
+    "ai": "tuthan",
+    "img": "img/bosses/tuthan.png",
+    "fw": 400
   }
 }
